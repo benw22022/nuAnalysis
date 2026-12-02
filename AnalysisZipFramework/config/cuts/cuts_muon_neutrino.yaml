@@ -64,7 +64,15 @@
 # Select a different config with: ./analysis --cuts-config <path>
 # ─────────────────────────────────────────────────────────────────────────────
 
-Histograms: []    # booked before the first cut
+Histograms: 
+  - name: truth_dec_z_nu
+    x: {variable: truth_dec_z_nu, bins: 1000, min: -3200, max: -1500}
+  - name: truth_dec_z_nu_vs_truth_dec_x_nu
+    x: {variable: truth_dec_z_nu, bins: 1000, min: -3200, max: -1500}
+    y: {variable: truth_dec_x_nu, bins: 1000, min: -500, max: 500}
+  - name: truth_dec_z_nu_vs_truth_dec_y_nu
+    x: {variable: truth_dec_z_nu, bins: 1000, min: -3200, max: -1500}
+    y: {variable: truth_dec_y_nu, bins: 1000, min: -500, max: 500}
 
 Cuts:
 
@@ -152,6 +160,23 @@ Cuts:
       - name: "truth_dec_z_nu vs VetoNu0_reduced_charge"
         x: {variable: truth_dec_z_nu, bins: 100, min: -3200, max: -1500}
         y: {variable: VetoNu0_reduced_charge, bins: 1000, min: 0, max: 2500}
+      - name: VetoNu0 raw charge
+        x: {variable: VetoNu0_raw_charge, bins: 1000, min: 0, max: 2500}
+      - name: VetoNu1 raw charge
+        x: {variable: VetoNu1_raw_charge, bins: 1000, min: 0, max: 2500}
+      - name: VetoNu0 raw charge log
+        x: {variable: VetoNu0_raw_charge, bins: 1000, min: 1e-3, max: 1e5, log: true}
+      - name: VetoNu1 raw charge log
+        x: {variable: VetoNu1_raw_charge, bins: 1000, min: 1e-3, max: 1e5, log: true}
+      - name: Veto20 raw charge
+        x: {variable: Veto20_raw_charge, bins: 1000, min: 0, max: 2500}
+      - name: Veto21 raw charge
+        x: {variable: Veto21_raw_charge, bins: 1000, min: 0, max: 2500}
+      - name: Veto20 raw charge log
+        x: {variable: Veto20_raw_charge, bins: 1000, min: 1e-3, max: 1e5, log: true}
+      - name: Veto21 raw charge log
+        x: {variable: Veto21_raw_charge, bins: 1000, min: 1e-3, max: 1e5, log: true}
+
 
   # ── VetoNu veto ───────────────────────────────────────────────────────────
   # With the reduced charge: reduced charge < 30 pC (+ raw-charge fallback when the aux value
