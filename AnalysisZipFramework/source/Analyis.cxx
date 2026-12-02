@@ -692,6 +692,46 @@ std::string Analysis::findRDFDefines() {
     return path.string();
 }
 
+// isCaloNuPeriod: true for runs with geometry CaloNu, false for FASERnu (data and MC). The geometry of each run of
+// this job (m_runNumbers) is, in order of priority: --geometry; the 'geometry' of its file config entry (default
+// FASERnu if not given); FASERnu with a warning if the run is not in the file config (e.g. --input-dir without
+// --geometry). It is taken from the file config entry of the requested run, not from the run column, because an
+// entry may be a variant with its own number (e.g. 2001391 for a second production of run 200139).
+// If all runs have the same geometry (always the case with -r) the column is a constant; otherwise (--input-dir
+// with several runs) it is looked up from the run column.
+void Analysis::defineGeometryColumns() {
+    m_geometryOfRun.clear();
+    for (int run : m_runNumbers) {
+        const auto it = m_runFiles.find(run);
+        std::string geometry;
+        if (!m_geometryOverride.empty()) {
+            geometry = m_geometryOverride;
+            if (it != m_runFiles.end() && it->second.geometry != geometry) {
+                WARNING("Run ", run, ": --geometry ", geometry, " replaces the file config geometry ", it->second.geometry);
+            }
+        } else if (it != m_runFiles.end()) {
+            geometry = it->second.geometry;
+        } else {
+            geometry = "FASERnu";
+            WARNING("Run ", run, " is not in the file config and no --geometry was given: assuming geometry FASERnu (isCaloNuPeriod = false)");
+        }
+        m_geometryOfRun[run] = geometry;
+        INFO("Run ", run, ": geometry ", geometry);
+    }
+    std::set<int> caloNuRuns;
+    for (const auto& [run, geometry] : m_geometryOfRun) {
+        if (geometry == "CaloNu") caloNuRuns.insert(run);
+    }
+
+    if (caloNuRuns.empty() || caloNuRuns.size() == m_geometryOfRun.size()) {
+        const bool isCaloNu = !caloNuRuns.empty();
+        Define("isCaloNuPeriod", [isCaloNu]() { return isCaloNu; }, {}, ALL, "geometry");
+    } else {
+        WARNING("This job has runs with different geometries: isCaloNuPeriod is looked up from the run column");
+        Define("isCaloNuPeriod", [caloNuRuns](Int_t run) { return caloNuRuns.count(run) > 0; }, {"run"}, ALL, "geometry");
+    }
+}
+
 // Main setup function that builds the dataframe and sets up the aux chain if present
 void Analysis::BuildDataFrame() {
 
@@ -722,8 +762,7 @@ void Analysis::BuildDataFrame() {
     // These stay in C++ because the built-in reduced-charge code relies on them.
     // All other definitions are in config/definitions.yaml (applied at the end of this function).
     // Run periods
-    Define("isCaloNuPeriod", "15821 <= run  && run <= 16924", DATA);
-    Define("isCaloNuPeriod", "(200137 <= run && run <= 200147) || (200172 <= run && run <= 200183)", MC);
+    defineGeometryColumns();   // isCaloNuPeriod, from the file config
     Define("is2024Period", "run >= 1.2e4", DATA);
     Define("is2024Period", "(200091 < run && run < 200101) || (200160 <= run && run <= 200171) || (200137 <= run && run <= 200147) || (200172 <= run && run <= 200183)", MC);
 
@@ -1254,12 +1293,15 @@ void Analysis::Run(TString outputFileName) {
         std::vector<std::string> descriptionBranch;
         std::vector<int>   isNominalBranch;      // 1 / 0, -1 if not given (e.g. data)
         std::vector<float> lumiSampleBranch;     // fb^-1, -1 if not given (e.g. data)
+        std::vector<std::string> geometryBranch; // geometry used for isCaloNuPeriod (see defineGeometryColumns)
         for (const auto& run : runBranch) {
             const auto it = m_runFiles.find(run);
             const bool known = it != m_runFiles.end();
             descriptionBranch.push_back(known ? it->second.description : "");
             isNominalBranch.push_back(known && it->second.isNominal ? static_cast<int>(*it->second.isNominal) : -1);
             lumiSampleBranch.push_back(known && it->second.lumiSample ? static_cast<float>(*it->second.lumiSample) : -1.f);
+            const auto g = m_geometryOfRun.find(run);
+            geometryBranch.push_back(g != m_geometryOfRun.end() ? g->second : "");
             if (known && !it->second.description.empty()) INFO("Run ", run, ": ", it->second.description);
         }
 
@@ -1269,6 +1311,7 @@ void Analysis::Run(TString outputFileName) {
         meta_tree->Branch("description",    &descriptionBranch);
         meta_tree->Branch("is_nominal",     &isNominalBranch);
         meta_tree->Branch("lumi_sample",    &lumiSampleBranch);   // generated luminosity of MC samples, fb^-1
+        meta_tree->Branch("geometry",       &geometryBranch);     // detector geometry (defines isCaloNuPeriod)
         meta_tree->Fill();
         meta_tree->Write();
         INFO("Saved metadata tree with ", runBranch.size(), " run(s).");

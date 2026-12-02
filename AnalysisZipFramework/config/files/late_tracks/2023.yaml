@@ -10,6 +10,8 @@
 #     description:     what the sample is (optional, saved in the meta tree)
 #     is_nominal:      true for the nominal MC samples, false for variations (optional, saved in the meta tree)
 #     lumi_sample:     generated luminosity of an MC sample in fb^-1 (optional, saved in the meta tree)
+#     geometry:        detector geometry, FASERnu or CaloNu (optional, default FASERnu): defines the
+#                      isCaloNuPeriod column, saved in the meta tree
 #
 # File configs are listed in an analysis config (config/analyses/*.yaml), or given with
 # ./analysis --file-config <path>. A run number must not appear in two file configs of one job.
@@ -26,498 +28,598 @@ runs:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010417/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010417/*.root"
+    geometry: FASERnu
   10419:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010419/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010419/*.root"
+    geometry: FASERnu
   10422:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010422/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010422/*.root"
+    geometry: FASERnu
   10424:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010424/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010424/*.root"
+    geometry: FASERnu
   10426:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010426/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010426/*.root"
+    geometry: FASERnu
   10443:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010443/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010443/*.root"
+    geometry: FASERnu
   10526:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010526/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010526/*.root"
+    geometry: FASERnu
   10538:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010538/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010538/*.root"
+    geometry: FASERnu
   10540:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010540/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010540/*.root"
+    geometry: FASERnu
   10555:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010555/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010555/*.root"
+    geometry: FASERnu
   10572:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010572/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010572/*.root"
+    geometry: FASERnu
   10600:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010600/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010600/*.root"
+    geometry: FASERnu
   10601:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010601/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010601/*.root"
+    geometry: FASERnu
   10602:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010602/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010602/*.root"
+    geometry: FASERnu
   10604:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010604/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010604/*.root"
+    geometry: FASERnu
   10605:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010605/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010605/*.root"
+    geometry: FASERnu
   10615:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010615/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010615/*.root"
+    geometry: FASERnu
   10693:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010693/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010693/*.root"
+    geometry: FASERnu
   10694:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010694/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010694/*.root"
+    geometry: FASERnu
   10695:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010695/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010695/*.root"
+    geometry: FASERnu
   10698:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010698/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010698/*.root"
+    geometry: FASERnu
   10699:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010699/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010699/*.root"
+    geometry: FASERnu
   10700:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010700/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010700/*.root"
+    geometry: FASERnu
   10701:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010701/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010701/*.root"
+    geometry: FASERnu
   10729:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010729/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010729/*.root"
+    geometry: FASERnu
   10732:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010732/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010732/*.root"
+    geometry: FASERnu
   10733:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010733/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010733/*.root"
+    geometry: FASERnu
   10738:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010738/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010738/*.root"
+    geometry: FASERnu
   10743:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010743/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010743/*.root"
+    geometry: FASERnu
   10747:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010747/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010747/*.root"
+    geometry: FASERnu
   10775:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010775/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010775/*.root"
+    geometry: FASERnu
   10792:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010792/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010792/*.root"
+    geometry: FASERnu
   10794:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010794/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010794/*.root"
+    geometry: FASERnu
   10796:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010796/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010796/*.root"
+    geometry: FASERnu
   10799:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010799/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010799/*.root"
+    geometry: FASERnu
   10829:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010829/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010829/*.root"
+    geometry: FASERnu
   10847:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010847/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010847/*.root"
+    geometry: FASERnu
   10849:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010849/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010849/*.root"
+    geometry: FASERnu
   10857:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010857/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010857/*.root"
+    geometry: FASERnu
   10859:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010859/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010859/*.root"
+    geometry: FASERnu
   10881:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010881/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010881/*.root"
+    geometry: FASERnu
   10884:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010884/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010884/*.root"
+    geometry: FASERnu
   10888:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010888/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010888/*.root"
+    geometry: FASERnu
   10921:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010921/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010921/*.root"
+    geometry: FASERnu
   10928:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010928/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010928/*.root"
+    geometry: FASERnu
   10955:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010955/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010955/*.root"
+    geometry: FASERnu
   10956:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/010956/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010956/*.root"
+    geometry: FASERnu
   11038:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011038/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011038/*.root"
+    geometry: FASERnu
   11041:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011041/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011041/*.root"
+    geometry: FASERnu
   11068:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011068/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011068/*.root"
+    geometry: FASERnu
   11070:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011070/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011070/*.root"
+    geometry: FASERnu
   11079:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011079/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011079/*.root"
+    geometry: FASERnu
   11081:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011081/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011081/*.root"
+    geometry: FASERnu
   11082:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011082/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011082/*.root"
+    geometry: FASERnu
   11086:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011086/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011086/*.root"
+    geometry: FASERnu
   11088:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011088/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011088/*.root"
+    geometry: FASERnu
   11089:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011089/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011089/*.root"
+    geometry: FASERnu
   11093:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011093/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011093/*.root"
+    geometry: FASERnu
   11096:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011096/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011096/*.root"
+    geometry: FASERnu
   11098:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011098/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011098/*.root"
+    geometry: FASERnu
   11127:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011127/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011127/*.root"
+    geometry: FASERnu
   11156:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011156/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011156/*.root"
+    geometry: FASERnu
   11208:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011208/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011208/*.root"
+    geometry: FASERnu
   11211:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011211/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011211/*.root"
+    geometry: FASERnu
   11212:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011212/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011212/*.root"
+    geometry: FASERnu
   11213:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011213/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011213/*.root"
+    geometry: FASERnu
   11214:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011214/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011214/*.root"
+    geometry: FASERnu
   11243:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011243/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011243/*.root"
+    geometry: FASERnu
   11461:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011461/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011461/*.root"
+    geometry: FASERnu
   11463:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011463/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011463/*.root"
+    geometry: FASERnu
   11471:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011471/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011471/*.root"
+    geometry: FASERnu
   11478:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011478/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011478/*.root"
+    geometry: FASERnu
   11480:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011480/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011480/*.root"
+    geometry: FASERnu
   11486:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011486/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011486/*.root"
+    geometry: FASERnu
   11488:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011488/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011488/*.root"
+    geometry: FASERnu
   11491:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011491/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011491/*.root"
+    geometry: FASERnu
   11504:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011504/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011504/*.root"
+    geometry: FASERnu
   11506:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011506/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011506/*.root"
+    geometry: FASERnu
   11519:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011519/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011519/*.root"
+    geometry: FASERnu
   11523:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011523/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011523/*.root"
+    geometry: FASERnu
   11527:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011527/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011527/*.root"
+    geometry: FASERnu
   11528:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011528/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011528/*.root"
+    geometry: FASERnu
   11583:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011583/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011583/*.root"
+    geometry: FASERnu
   11584:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011584/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011584/*.root"
+    geometry: FASERnu
   11585:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011585/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011585/*.root"
+    geometry: FASERnu
   11586:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011586/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011586/*.root"
+    geometry: FASERnu
   11589:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011589/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011589/*.root"
+    geometry: FASERnu
   11590:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011590/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011590/*.root"
+    geometry: FASERnu
   11595:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011595/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011595/*.root"
+    geometry: FASERnu
   11596:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011596/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011596/*.root"
+    geometry: FASERnu
   11597:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011597/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011597/*.root"
+    geometry: FASERnu
   11599:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011599/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011599/*.root"
+    geometry: FASERnu
   11602:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011602/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011602/*.root"
+    geometry: FASERnu
   11613:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011613/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011613/*.root"
+    geometry: FASERnu
   11630:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011630/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011630/*.root"
+    geometry: FASERnu
   11700:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011700/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011700/*.root"
+    geometry: FASERnu
   11701:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011701/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011701/*.root"
+    geometry: FASERnu
   11703:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011703/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011703/*.root"
+    geometry: FASERnu
   11705:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011705/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011705/*.root"
+    geometry: FASERnu
   11706:
     data_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/LateTracks/NTuples-Full/2023/011706/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011706/*.root"
+    geometry: FASERnu

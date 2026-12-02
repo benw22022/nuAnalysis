@@ -36,6 +36,7 @@ int main(int argc, char* argv[]) {
     // Alternative to --run: take all .root files in these directories (file config not used)
     std::vector<std::string> inputDirs;
     std::vector<std::string> auxDirs;
+    std::string geometryOverride;   // --geometry: replaces the file config geometry (isCaloNuPeriod)
 
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
@@ -136,6 +137,18 @@ int main(int argc, char* argv[]) {
             ERROR("Error: --isAsimov was removed. Use --isMC: the MC truth selection (signal / background) is now done with the MC categories (config/categories.yaml).");
             return 1;
 
+        } else if (arg == "--geometry") {
+            if (i + 1 >= argc) {
+                ERROR("Error: --geometry requires an argument (FASERnu or CaloNu).");
+                return 1;
+            }
+            try {
+                geometryOverride = ConfigUtils::canonicalGeometry(argv[++i], "--geometry");
+            } catch (const std::exception& e) {
+                ERROR("Error: ", e.what());
+                return 1;
+            }
+
         } else if (arg == "--no-reduced-charge") {
             useReducedCharge = false;
             INFO("Reduced charge disabled: aux files will not be loaded and the VetoNu veto will use the raw charge.");
@@ -168,7 +181,7 @@ int main(int argc, char* argv[]) {
 
         } else {
             ERROR("Unknown argument: ", arg);
-            ERROR("Usage: ", argv[0], " (--run <run_number> | --input-dir <dir> [--aux-dir <dir>]) [--output <file>] [--analysis-config <yaml>] [--file-config <yaml>] [--grl-config <yaml>] [--output-config <yaml>] [--definitions-config <yaml>] [--categories-config <yaml>] [--cuts-config <yaml>] [-j [n]] [--isMC] [--no-reduced-charge] [-v]");
+            ERROR("Usage: ", argv[0], " (--run <run_number> | --input-dir <dir> [--aux-dir <dir>]) [--output <file>] [--analysis-config <yaml>] [--file-config <yaml>] [--grl-config <yaml>] [--output-config <yaml>] [--definitions-config <yaml>] [--categories-config <yaml>] [--cuts-config <yaml>] [-j [n]] [--isMC] [--no-reduced-charge] [--geometry FASERnu|CaloNu] [-v]");
             return 1;
         }
     }
@@ -184,7 +197,7 @@ int main(int argc, char* argv[]) {
     }
     if (runNumber == -1 && !useInputDirs) {
         ERROR("Error: --run <number> or --input-dir <dir> is required.");
-        ERROR("Usage: ", argv[0], " (--run <run_number> | --input-dir <dir> [--aux-dir <dir>]) [--output <file>] [--analysis-config <yaml>] [--file-config <yaml>] [--grl-config <yaml>] [--output-config <yaml>] [--definitions-config <yaml>] [--categories-config <yaml>] [--cuts-config <yaml>] [-j [n]] [--isMC] [--no-reduced-charge] [-v]");
+        ERROR("Usage: ", argv[0], " (--run <run_number> | --input-dir <dir> [--aux-dir <dir>]) [--output <file>] [--analysis-config <yaml>] [--file-config <yaml>] [--grl-config <yaml>] [--output-config <yaml>] [--definitions-config <yaml>] [--categories-config <yaml>] [--cuts-config <yaml>] [-j [n]] [--isMC] [--no-reduced-charge] [--geometry FASERnu|CaloNu] [-v]");
         return 1;
     }
 
@@ -325,6 +338,7 @@ int main(int argc, char* argv[]) {
     analysis.useReducedCharge = useReducedCharge;
     analysis.setRunNumbers(runNumbers);
     analysis.setRunFiles(fileConfig);
+    analysis.setGeometryOverride(geometryOverride);
     analysis.setEventIDColumns(eventIDColumns);   // description / is_nominal / lumi_sample for the meta tree
     analysis.setOutputColumns(outputConfig);
     analysis.setDefinitions(definitions);

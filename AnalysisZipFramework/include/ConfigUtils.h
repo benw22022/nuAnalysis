@@ -65,7 +65,14 @@ namespace ConfigUtils {
         std::string description;                 // e.g. "2024 CaloNu EPOS pi"
         std::optional<bool> isNominal;           // nominal MC sample (true) or a variation (false)
         std::optional<double> lumiSample;        // generated luminosity of an MC sample, fb^-1
+        // Detector geometry of the run (data and MC): defines isCaloNuPeriod. Optional, default FASERnu.
+        std::string geometry{"FASERnu"};         // one of knownGeometries()
     };
+
+    // Allowed values of the file config 'geometry' field (matched case-insensitively, stored as written here)
+    const std::vector<std::string>& knownGeometries();
+    // The knownGeometries() spelling of a geometry name (case-insensitive); throws "<context>: geometry ... must be one of ..."
+    std::string canonicalGeometry(const std::string& name, const std::string& context);
 
     using FileConfig = std::map<int, RunFiles>;  // run number -> files
 

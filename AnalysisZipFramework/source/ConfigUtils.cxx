@@ -101,6 +101,21 @@ namespace ConfigUtils {
     }
 
     // ── File config ─────────────────────────────────────────────────────────
+    const std::vector<std::string>& knownGeometries() {
+        static const std::vector<std::string> geometries{"FASERnu", "CaloNu"};
+        return geometries;
+    }
+
+    std::string canonicalGeometry(const std::string& name, const std::string& context) {
+        auto lower = [](std::string s) { for (auto& ch : s) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch))); return s; };
+        for (const auto& g : knownGeometries()) {
+            if (lower(g) == lower(name)) return g;
+        }
+        std::string allowed;
+        for (const auto& g : knownGeometries()) allowed += (allowed.empty() ? "" : ", ") + g;
+        throw std::runtime_error(context + ": geometry '" + name + "' must be one of " + allowed);
+    }
+
     FileConfig readFileConfig(const std::string& configPath) { return readFileConfig({configFilePart(configPath)}); }
 
     FileConfig readFileConfig(const std::vector<ConfigPart>& parts) {
@@ -138,7 +153,7 @@ namespace ConfigUtils {
                 if (!cfg.IsMap()) {
                     throw std::runtime_error(context + ": expected a map with data_paths / waveform_paths");
                 }
-                warnUnknownKeys(cfg, {"data_paths", "waveform_paths", "description", "is_nominal", "lumi_sample"}, context);
+                warnUnknownKeys(cfg, {"data_paths", "waveform_paths", "description", "is_nominal", "lumi_sample", "geometry"}, context);
 
                 RunFiles files;
                 files.dataPaths     = getRequired<std::vector<std::string>>(cfg, "data_paths", context);
@@ -150,6 +165,10 @@ namespace ConfigUtils {
                     if (!(*files.lumiSample > 0)) {
                         throw std::runtime_error(context + ": lumi_sample" + lineOf(cfg["lumi_sample"]) + " must be a positive number (fb^-1)");
                     }
+                }
+
+                if (cfg["geometry"] && !cfg["geometry"].IsNull()) {
+                    files.geometry = canonicalGeometry(getRequired<std::string>(cfg, "geometry", context), context + lineOf(cfg["geometry"]));
                 }
 
                 if (files.dataPaths.empty()) {

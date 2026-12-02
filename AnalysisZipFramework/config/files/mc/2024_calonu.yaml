@@ -10,6 +10,8 @@
 #     description:     what the sample is (optional, saved in the meta tree)
 #     is_nominal:      true for the nominal MC samples, false for variations (optional, saved in the meta tree)
 #     lumi_sample:     generated luminosity of an MC sample in fb^-1 (optional, saved in the meta tree)
+#     geometry:        detector geometry, FASERnu or CaloNu (optional, default FASERnu): defines the
+#                      isCaloNuPeriod column, saved in the meta tree
 #
 # File configs are listed in an analysis config (config/analyses/*.yaml), or given with
 # ./analysis --file-config <path>. A run number must not appear in two file configs of one job.
@@ -28,6 +30,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200137/bck/s0015/*"
     description: "2024 CaloNu SIBYLL pi"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_xing_angle_caloNu_sibyll_k
   200138:
@@ -35,6 +38,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200138/bck/s0015/*"
     description: "2024 CaloNu SIBYLL K"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_xing_angle_caloNu_epos_pi
   200139:
@@ -42,6 +46,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200139/bck/s0015/*"
     description: "2024 CaloNu EPOS pi"
     is_nominal: true
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_xing_angle_caloNu_epos_k
   200140:
@@ -49,6 +54,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200140/bck/s0015/*"
     description: "2024 CaloNu EPOS K"
     is_nominal: true
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_xing_angle_caloNu_qgsjet_pi
   200141:
@@ -56,6 +62,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200141/bck/s0015/*"
     description: "2024 CaloNu QGSJET pi"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_xing_angle_caloNu_qgsjet_k
   200142:
@@ -63,6 +70,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200142/bck/s0015/*"
     description: "2024 CaloNu QGSJET K"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_xing_angle_caloNu_pythia_forward_pi
   200143:
@@ -70,6 +78,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200143/bck/s0015/*"
     description: "2024 CaloNu Pythia forward pi"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_xing_angle_caloNu_pythia_forward_k
   200144:
@@ -77,6 +86,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200144/bck/s0015/*"
     description: "2024 CaloNu Pythia forward K"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_xing_angle_caloNu_powheg_pythia_charm_min
   200145:
@@ -84,6 +94,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200145/bck/s0015/*"
     description: "2024 CaloNu POWHEG+Pythia charm min"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_xing_angle_caloNu_powheg_pythia_charm_central
   200146:
@@ -91,6 +102,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200146/bck/s0015/*"
     description: "2024 CaloNu POWHEG+Pythia charm central"
     is_nominal: true
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_xing_angle_caloNu_powheg_pythia_charm_max
   200147:
@@ -98,6 +110,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200147/bck/s0015/*"
     description: "2024 CaloNu POWHEG+Pythia charm max"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
 
   # ── Geant4 physics list variations ────────────────────────────────────────
@@ -107,6 +120,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200172/bck/master_dev/*"
     description: "2024 CaloNu EPOS pi, Geant4 FTF_BIC"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_CaloNu_epos_k_FTF_BIC
   200173:
@@ -114,6 +128,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200173/bck/master_dev/*"
     description: "2024 CaloNu EPOS K, Geant4 FTF_BIC"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_CaloNu_charm_central_FTF_BIC
   200174:
@@ -121,6 +136,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200174/bck/master_dev/*"
     description: "2024 CaloNu POWHEG+Pythia charm central, Geant4 FTF_BIC"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_CaloNu_epos_pi_FTFP_INCLXX
   200175:
@@ -128,6 +144,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200175/bck/master_dev/*"
     description: "2024 CaloNu EPOS pi, Geant4 FTFP_INCLXX"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_CaloNu_epos_k_FTFP_INCLXX
   200176:
@@ -135,6 +152,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200176/bck/master_dev/*"
     description: "2024 CaloNu EPOS K, Geant4 FTFP_INCLXX"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_CaloNu_charm_central_FTFP_INCLXX
   200177:
@@ -142,6 +160,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200177/bck/master_dev/*"
     description: "2024 CaloNu POWHEG+Pythia charm central, Geant4 FTFP_INCLXX"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_CaloNu_epos_pi_FTFP_BERT_HP_JEFF33
   200178:
@@ -149,6 +168,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200178/bck/master_dev/*"
     description: "2024 CaloNu EPOS pi, Geant4 FTFP_BERT_HP_JEFF33"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_CaloNu_epos_k_FTFP_BERT_HP_JEFF33
   200179:
@@ -156,6 +176,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200179/bck/master_dev/*"
     description: "2024 CaloNu EPOS K, Geant4 FTFP_BERT_HP_JEFF33"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_CaloNu_charm_central_FTFP_BERT_HP_JEFF33
   200180:
@@ -163,6 +184,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200180/bck/master_dev/*"
     description: "2024 CaloNu POWHEG+Pythia charm central, Geant4 FTFP_BERT_HP_JEFF33"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_CaloNu_epos_pi_FTFP_BERT_HP_ENDFB8
   200181:
@@ -170,6 +192,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200181/bck/master_dev/*"
     description: "2024 CaloNu EPOS pi, Geant4 FTFP_BERT_HP_ENDFB8"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_CaloNu_epos_k_FTFP_BERT_HP_ENDFB8
   200182:
@@ -177,6 +200,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200182/bck/master_dev/*"
     description: "2024 CaloNu EPOS K, Geant4 FTFP_BERT_HP_ENDFB8"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
   # MC24_Genie_24_CaloNu_charm_central_FTFP_BERT_HP_ENDFB8
   200183:
@@ -184,6 +208,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200183/bck/master_dev/*"
     description: "2024 CaloNu POWHEG+Pythia charm central, Geant4 FTFP_BERT_HP_ENDFB8"
     is_nominal: false
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
 
   2001391:
@@ -191,6 +216,7 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/sim/mc24/genie/200139/bck/caloNu/*"
     description: "2024 CaloNu EPOS pi - Pawan's version"
     is_nominal: true
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1
 
   2001392:
@@ -198,4 +224,5 @@ runs:
       - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200139/bck/s0015a/*"
     description: "2024 CaloNu EPOS pi - Tobis's version"
     is_nominal: true
+    geometry: CaloNu
     lumi_sample: 10000   # fb^-1

@@ -51,6 +51,8 @@ class Analysis {
 
         // File config of the runs: its description / is_nominal / lumi_sample are written to the meta tree
         void setRunFiles(const ConfigUtils::FileConfig& files) { m_runFiles = files; }
+        // --geometry: geometry of all runs of this job, replacing the file config (needed with --input-dir)
+        void setGeometryOverride(const std::string& geometry) { m_geometryOverride = geometry; }
 
         // Extra columns for the eventID_pass tree (analysis config section EventID_pass)
         void setEventIDColumns(const ConfigUtils::EventIDColumnsConfig& config) { m_eventIDColumns = config; }
@@ -153,6 +155,8 @@ class Analysis {
 
         std::vector<int> m_runNumbers;
         ConfigUtils::FileConfig m_runFiles;
+        std::string m_geometryOverride;              // --geometry (empty: from the file config)
+        std::map<int, std::string> m_geometryOfRun;  // geometry used for each run of the job (meta tree)
         std::optional<ConfigUtils::EventIDColumnsConfig> m_eventIDColumns;
 
         std::optional<ConfigUtils::OutputColumnsConfig> m_outputColumnsConfig;
@@ -169,6 +173,8 @@ class Analysis {
         // Good / excluded time ranges per run from the GRL (used by the GoodTimes / ExcludedTimes columns)
         std::shared_ptr<const GRLUtils::GRLTimes> m_grlTimes;
         void defineGRLTimeColumns();
+        // isCaloNuPeriod from the file config 'geometry' of the runs of this job (see Analyis.cxx)
+        void defineGeometryColumns();
         // Path of the RDFDefines.h used for the JIT-compiled expressions (see Analyis.cxx); records it in the config tree
         std::string findRDFDefines();
         // Throws if a data job without GRL uses GoodTimes / ExcludedTimes in `expression`
