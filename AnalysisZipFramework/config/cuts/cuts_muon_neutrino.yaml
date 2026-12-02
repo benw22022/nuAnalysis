@@ -67,12 +67,21 @@
 Histograms: 
   - name: truth_dec_z_nu
     x: {variable: truth_dec_z_nu, bins: 1000, min: -3200, max: -1500}
+  
   - name: truth_dec_z_nu_vs_truth_dec_x_nu
     x: {variable: truth_dec_z_nu, bins: 1000, min: -3200, max: -1500}
     y: {variable: truth_dec_x_nu, bins: 1000, min: -500, max: 500}
+  
   - name: truth_dec_z_nu_vs_truth_dec_y_nu
     x: {variable: truth_dec_z_nu, bins: 1000, min: -3200, max: -1500}
     y: {variable: truth_dec_y_nu, bins: 1000, min: -500, max: 500}
+  
+  - name: truth_dec_z_nu_vs_truth_dec_y_nu_failPMTCut
+    x: {variable: truth_dec_z_nu, bins: 1000, min: -3200, max: -1500}
+    y: {variable: truth_dec_y_nu, bins: 1000, min: -500, max: 500}
+    cut:
+      expression: "(isCaloNuPeriod && inCaloNuPMT)"
+      data_type: MC
 
 Cuts:
 
