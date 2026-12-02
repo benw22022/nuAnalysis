@@ -43,11 +43,19 @@ struct LeadBlock {
 };
 
 struct CaloNuPMT{
+
   static constexpr float z_min = -2928.0;
   static constexpr float z_max = -2812.0;
 
-  static bool isInside(float z) {
-    return (z >= z_min && z <= z_max);
+  static bool isInside(float x, float y, float z) {
+    return z >= -2928.0 && z < -2812.0;
+  //   return (z >= -2928.0 && z < -2812.0 && (
+  //           (x >= -97.91311645507812 && x < 120.43096923828125 && 
+  //            y >= -54.41746520996094 && y < 71.70346069335938) || 
+  //           (x >= -96.42991638183594 && x < 13.852380752563477 && 
+  //            y >= -170.28836059570312 && y < -48.13643264770508) || 
+  //           (x >= 46.48868942260742 && x < 121.38538360595703 && 
+  //            y >= -143.61448669433594 && y < -68.5560073852539)));
   }
 };
 
@@ -197,8 +205,8 @@ bool inLeadBlock(T x, T y, T z) {
 }
 
 template<typename T>
-bool inCaloNuPMT(T z) {
-  return CaloNuPMT::isInside(z);
+bool inCaloNuPMT(T x, T y, T z) {
+  return CaloNuPMT::isInside(x, y, z);
 }
 
 template<typename T>

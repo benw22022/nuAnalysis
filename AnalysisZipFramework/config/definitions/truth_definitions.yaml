@@ -79,7 +79,7 @@ Definitions:
     data_type: MC
 
   inCaloNuPMT:    # always cut on in MC (material mismodelling); NaN-safe, also defined for data
-    expression: "inCaloNuPMT(SafeAt(truth_dec_z, 0))"
+    expression: "inCaloNuPMT(SafeAt(truth_dec_x, 0), SafeAt(truth_dec_y, 0), SafeAt(truth_dec_z, 0))"
     data_type: MC
 
   truth_pz_nu:    # GeV
