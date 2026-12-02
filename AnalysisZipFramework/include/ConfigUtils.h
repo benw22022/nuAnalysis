@@ -67,7 +67,15 @@ namespace ConfigUtils {
         std::optional<double> lumiSample;        // generated luminosity of an MC sample, fb^-1
         // Detector geometry of the run (data and MC): defines isCaloNuPeriod. Optional, default FASERnu.
         std::string geometry{"FASERnu"};         // one of knownGeometries()
+        // Data-taking year(s) of the run, or that an MC sample describes (e.g. 2022 and 2023): defines is2024Period.
+        // Optional, default 2024.
+        std::vector<int> years{2024};            // sorted, unique
     };
+
+    // Years from a comma-separated list, e.g. "2022, 2023" (sorted, unique); throws "<context>: ..." if invalid
+    std::vector<int> parseYears(const std::string& text, const std::string& context);
+    // "2022,2023"
+    std::string joinYears(const std::vector<int>& years);
 
     // Allowed values of the file config 'geometry' field (matched case-insensitively, stored as written here)
     const std::vector<std::string>& knownGeometries();

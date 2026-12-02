@@ -63,6 +63,7 @@ Other options:
 | `--isMC` | MC mode: GRL, BCID and trigger cuts are skipped; the MC truth selection is done with the MC categories (see below) |
 | `--no-reduced-charge` | Do not use the VetoNu reduced charge; veto on the raw VetoNu charge instead |
 | `--geometry FASERnu\|CaloNu` | Detector geometry of all runs of the job (defines `isCaloNuPeriod`), replacing the file config `geometry`. Use it with `--input-dir` for CaloNu period data or MC |
+| `--years <y1,y2,...>` | Data-taking year(s) of all runs of the job (defines `is2024Period`), replacing the file config `years`, e.g. `--years 2022,2023`. Use it with `--input-dir` for data or MC that is not 2024 |
 | `-j [n]` | Enable multithreading (all cores, or `n` threads) |
 | `-v` | Verbose output |
 
@@ -117,7 +118,7 @@ The input files are listed in `config/files/`, one file config per data-taking y
 | `files/late_tracks/{2022,2023,2024}.yaml` | Data: private reconstruction with tracks from late hits |
 | `files/mc/2022_23.yaml`, `files/mc/2024_fasernu.yaml`, `files/mc/2024_calonu.yaml` | GENIE MC for the 2022/23, 2024 FaserNu and 2024 CaloNu geometries (FaserMC TWiki) |
 
-An analysis config lists the ones it uses (the same run number must not appear twice, so use one reconstruction type per job). Each run has `data_paths`, and optionally `waveform_paths` (aux NTuples with the VetoNu reduced charge, data only), `description`, `is_nominal` (nominal MC sample or a variation), `geometry` (`FASERnu` or `CaloNu`, default `FASERnu`) and `lumi_sample` (generated luminosity of an MC sample in fb^-1):
+An analysis config lists the ones it uses (the same run number must not appear twice, so use one reconstruction type per job). Each run has `data_paths`, and optionally `waveform_paths` (aux NTuples with the VetoNu reduced charge, data only), `description`, `is_nominal` (nominal MC sample or a variation), `geometry` (`FASERnu` or `CaloNu`, default `FASERnu`), `lumi_sample` (generated luminosity of an MC sample in fb^-1) and `years` (data-taking year(s) of the run, or that an MC sample describes; default 2024):
 
 ```yaml
 runs:
@@ -128,9 +129,10 @@ runs:
     is_nominal: true
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024            # or a list, e.g. [2022, 2023] (2022, 2023 also works)
 ```
 
-`description`, `is_nominal`, `geometry` and `lumi_sample` are written to the `meta` tree (`""` / -1 if not given). `geometry` defines the `isCaloNuPeriod` column (true for `CaloNu`) for data and MC: there are no hard-coded run ranges. It is taken from the file config entry of the job's run (so a variant entry such as 2001391 gets its own geometry); `--geometry FASERnu|CaloNu` sets it for all runs of the job instead (needed with `--input-dir`, which does not use the file config: without it the runs are FASERnu, with a warning). `scripts/make_fileconfig.py` sets `CaloNu` for the data runs of the CaloNu period (15821-16924). The nominal MC samples are EPOS pi, EPOS K and POWHEG+Pythia charm central (default flux prediction); all GENIE samples have 10 ab^-1 = 10,000 fb^-1.
+`description`, `is_nominal`, `geometry`, `lumi_sample` and `years` are written to the `meta` tree (`""` / -1 if not given). `geometry` defines the `isCaloNuPeriod` column (true for `CaloNu`) for data and MC: there are no hard-coded run ranges. It is taken from the file config entry of the job's run (so a variant entry such as 2001391 gets its own geometry); `--geometry FASERnu|CaloNu` sets it for all runs of the job instead (needed with `--input-dir`, which does not use the file config: without it the runs are FASERnu, with a warning). `scripts/make_fileconfig.py` sets `CaloNu` for the data runs of the CaloNu period (15821-16924). In the same way `years` defines `is2024Period` (true if the years include 2024), and `--years 2022,2023` replaces it for all runs of the job (without it, runs not in the file config are 2024, with a warning). The nominal MC samples are EPOS pi, EPOS K and POWHEG+Pythia charm central (default flux prediction); all GENIE samples have 10 ab^-1 = 10,000 fb^-1.
 
 The data file configs are regenerated with `AnalysisZipFramework/scripts/make_fileconfig.py` (run where `/eos` is mounted, e.g. lxplus; `--types` selects reconstruction types). The MC file configs are written by hand.
 
@@ -160,7 +162,7 @@ A warning is printed for any entry that matches no column. `run` and `eventID` a
 The output file contains the following trees:
 
 - `nt`: Contains the kinematics from the physics NTuples as well as any additional variable definitions
-- `meta`: Contains run number, luminosity (`lumi`, from the GRL, pb^-1), number of input events, and from the file config `description`, `is_nominal` (1/0, -1 if not given), `geometry` and `lumi_sample` (generated MC luminosity, fb^-1, -1 if not given)
+- `meta`: Contains run number, luminosity (`lumi`, from the GRL, pb^-1), number of input events, and from the file config `description`, `is_nominal` (1/0, -1 if not given), `geometry`, `years` (e.g. `"2022,2023"`) and `lumi_sample` (generated MC luminosity, fb^-1, -1 if not given)
 - `cutflow`: Contains the cutflow
 - `eventID_passed`: Contains run number, eventIDs and boolean flags for each cut defined in the analysis
 - `histograms/`: Histograms booked in the cuts config, with the N-1 histograms in `histograms/n_minus_1/`

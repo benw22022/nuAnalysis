@@ -12,6 +12,8 @@
 #     lumi_sample:     generated luminosity of an MC sample in fb^-1 (optional, saved in the meta tree)
 #     geometry:        detector geometry, FASERnu or CaloNu (optional, default FASERnu): defines the
 #                      isCaloNuPeriod column, saved in the meta tree
+#     years:           data-taking year(s) of the run, or that an MC sample describes: a year or a list,
+#                      e.g. [2022, 2023] (optional, default 2024): defines the is2024Period column, saved in the meta tree
 #
 # File configs are listed in an analysis config (config/analyses/*.yaml), or given with
 # ./analysis --file-config <path>. A run number must not appear in two file configs of one job.
@@ -29,597 +31,697 @@ runs:
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010417/*.root"
     geometry: FASERnu
+    years: 2023
   10419:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010419/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010419/*.root"
     geometry: FASERnu
+    years: 2023
   10422:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010422/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010422/*.root"
     geometry: FASERnu
+    years: 2023
   10424:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010424/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010424/*.root"
     geometry: FASERnu
+    years: 2023
   10426:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010426/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010426/*.root"
     geometry: FASERnu
+    years: 2023
   10443:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010443/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010443/*.root"
     geometry: FASERnu
+    years: 2023
   10526:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010526/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010526/*.root"
     geometry: FASERnu
+    years: 2023
   10538:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010538/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010538/*.root"
     geometry: FASERnu
+    years: 2023
   10540:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010540/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010540/*.root"
     geometry: FASERnu
+    years: 2023
   10555:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010555/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010555/*.root"
     geometry: FASERnu
+    years: 2023
   10572:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010572/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010572/*.root"
     geometry: FASERnu
+    years: 2023
   10600:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010600/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010600/*.root"
     geometry: FASERnu
+    years: 2023
   10601:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010601/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010601/*.root"
     geometry: FASERnu
+    years: 2023
   10602:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010602/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010602/*.root"
     geometry: FASERnu
+    years: 2023
   10604:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010604/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010604/*.root"
     geometry: FASERnu
+    years: 2023
   10605:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010605/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010605/*.root"
     geometry: FASERnu
+    years: 2023
   10615:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010615/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010615/*.root"
     geometry: FASERnu
+    years: 2023
   10693:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010693/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010693/*.root"
     geometry: FASERnu
+    years: 2023
   10694:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010694/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010694/*.root"
     geometry: FASERnu
+    years: 2023
   10695:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010695/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010695/*.root"
     geometry: FASERnu
+    years: 2023
   10698:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010698/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010698/*.root"
     geometry: FASERnu
+    years: 2023
   10699:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010699/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010699/*.root"
     geometry: FASERnu
+    years: 2023
   10700:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010700/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010700/*.root"
     geometry: FASERnu
+    years: 2023
   10701:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010701/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010701/*.root"
     geometry: FASERnu
+    years: 2023
   10729:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010729/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010729/*.root"
     geometry: FASERnu
+    years: 2023
   10732:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010732/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010732/*.root"
     geometry: FASERnu
+    years: 2023
   10733:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010733/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010733/*.root"
     geometry: FASERnu
+    years: 2023
   10738:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010738/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010738/*.root"
     geometry: FASERnu
+    years: 2023
   10743:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010743/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010743/*.root"
     geometry: FASERnu
+    years: 2023
   10747:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010747/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010747/*.root"
     geometry: FASERnu
+    years: 2023
   10775:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010775/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010775/*.root"
     geometry: FASERnu
+    years: 2023
   10792:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010792/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010792/*.root"
     geometry: FASERnu
+    years: 2023
   10794:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010794/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010794/*.root"
     geometry: FASERnu
+    years: 2023
   10796:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010796/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010796/*.root"
     geometry: FASERnu
+    years: 2023
   10799:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010799/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010799/*.root"
     geometry: FASERnu
+    years: 2023
   10829:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010829/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010829/*.root"
     geometry: FASERnu
+    years: 2023
   10847:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010847/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010847/*.root"
     geometry: FASERnu
+    years: 2023
   10849:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010849/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010849/*.root"
     geometry: FASERnu
+    years: 2023
   10857:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010857/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010857/*.root"
     geometry: FASERnu
+    years: 2023
   10859:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010859/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010859/*.root"
     geometry: FASERnu
+    years: 2023
   10881:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010881/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010881/*.root"
     geometry: FASERnu
+    years: 2023
   10884:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010884/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010884/*.root"
     geometry: FASERnu
+    years: 2023
   10888:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010888/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010888/*.root"
     geometry: FASERnu
+    years: 2023
   10921:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010921/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010921/*.root"
     geometry: FASERnu
+    years: 2023
   10928:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010928/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010928/*.root"
     geometry: FASERnu
+    years: 2023
   10955:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010955/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010955/*.root"
     geometry: FASERnu
+    years: 2023
   10956:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/010956/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/010956/*.root"
     geometry: FASERnu
+    years: 2023
   11038:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011038/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011038/*.root"
     geometry: FASERnu
+    years: 2023
   11041:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011041/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011041/*.root"
     geometry: FASERnu
+    years: 2023
   11068:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011068/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011068/*.root"
     geometry: FASERnu
+    years: 2023
   11070:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011070/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011070/*.root"
     geometry: FASERnu
+    years: 2023
   11079:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011079/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011079/*.root"
     geometry: FASERnu
+    years: 2023
   11081:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011081/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011081/*.root"
     geometry: FASERnu
+    years: 2023
   11082:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011082/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011082/*.root"
     geometry: FASERnu
+    years: 2023
   11086:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011086/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011086/*.root"
     geometry: FASERnu
+    years: 2023
   11088:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011088/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011088/*.root"
     geometry: FASERnu
+    years: 2023
   11089:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011089/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011089/*.root"
     geometry: FASERnu
+    years: 2023
   11093:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011093/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011093/*.root"
     geometry: FASERnu
+    years: 2023
   11096:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011096/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011096/*.root"
     geometry: FASERnu
+    years: 2023
   11098:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011098/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011098/*.root"
     geometry: FASERnu
+    years: 2023
   11127:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011127/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011127/*.root"
     geometry: FASERnu
+    years: 2023
   11156:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011156/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011156/*.root"
     geometry: FASERnu
+    years: 2023
   11208:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011208/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011208/*.root"
     geometry: FASERnu
+    years: 2023
   11211:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011211/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011211/*.root"
     geometry: FASERnu
+    years: 2023
   11212:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011212/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011212/*.root"
     geometry: FASERnu
+    years: 2023
   11213:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011213/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011213/*.root"
     geometry: FASERnu
+    years: 2023
   11214:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011214/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011214/*.root"
     geometry: FASERnu
+    years: 2023
   11243:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011243/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011243/*.root"
     geometry: FASERnu
+    years: 2023
   11461:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011461/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011461/*.root"
     geometry: FASERnu
+    years: 2023
   11463:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011463/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011463/*.root"
     geometry: FASERnu
+    years: 2023
   11471:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011471/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011471/*.root"
     geometry: FASERnu
+    years: 2023
   11478:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011478/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011478/*.root"
     geometry: FASERnu
+    years: 2023
   11480:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011480/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011480/*.root"
     geometry: FASERnu
+    years: 2023
   11486:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011486/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011486/*.root"
     geometry: FASERnu
+    years: 2023
   11488:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011488/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011488/*.root"
     geometry: FASERnu
+    years: 2023
   11491:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011491/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011491/*.root"
     geometry: FASERnu
+    years: 2023
   11504:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011504/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011504/*.root"
     geometry: FASERnu
+    years: 2023
   11506:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011506/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011506/*.root"
     geometry: FASERnu
+    years: 2023
   11519:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011519/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011519/*.root"
     geometry: FASERnu
+    years: 2023
   11523:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011523/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011523/*.root"
     geometry: FASERnu
+    years: 2023
   11527:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011527/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011527/*.root"
     geometry: FASERnu
+    years: 2023
   11528:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011528/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011528/*.root"
     geometry: FASERnu
+    years: 2023
   11583:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011583/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011583/*.root"
     geometry: FASERnu
+    years: 2023
   11584:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011584/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011584/*.root"
     geometry: FASERnu
+    years: 2023
   11585:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011585/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011585/*.root"
     geometry: FASERnu
+    years: 2023
   11586:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011586/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011586/*.root"
     geometry: FASERnu
+    years: 2023
   11589:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011589/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011589/*.root"
     geometry: FASERnu
+    years: 2023
   11590:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011590/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011590/*.root"
     geometry: FASERnu
+    years: 2023
   11595:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011595/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011595/*.root"
     geometry: FASERnu
+    years: 2023
   11596:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011596/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011596/*.root"
     geometry: FASERnu
+    years: 2023
   11597:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011597/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011597/*.root"
     geometry: FASERnu
+    years: 2023
   11599:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011599/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011599/*.root"
     geometry: FASERnu
+    years: 2023
   11602:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011602/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011602/*.root"
     geometry: FASERnu
+    years: 2023
   11613:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011613/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011613/*.root"
     geometry: FASERnu
+    years: 2023
   11630:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011630/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011630/*.root"
     geometry: FASERnu
+    years: 2023
   11700:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011700/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011700/*.root"
     geometry: FASERnu
+    years: 2023
   11701:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011701/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011701/*.root"
     geometry: FASERnu
+    years: 2023
   11703:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011703/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011703/*.root"
     geometry: FASERnu
+    years: 2023
   11705:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011705/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011705/*.root"
     geometry: FASERnu
+    years: 2023
   11706:
     data_paths:
       - "root://eospublic.cern.ch//eos/experiment/faser/data0/phys/2023_back/r0021/011706/*.root"
     waveform_paths:
       - "root://eosuser.cern.ch//eos/user/b/bewilson/El9CalypsoForWaveForm/Waveforms-2023/011706/*.root"
     geometry: FASERnu
+    years: 2023

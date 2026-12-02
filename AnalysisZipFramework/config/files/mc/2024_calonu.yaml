@@ -12,6 +12,8 @@
 #     lumi_sample:     generated luminosity of an MC sample in fb^-1 (optional, saved in the meta tree)
 #     geometry:        detector geometry, FASERnu or CaloNu (optional, default FASERnu): defines the
 #                      isCaloNuPeriod column, saved in the meta tree
+#     years:           data-taking year(s) of the run, or that an MC sample describes: a year or a list,
+#                      e.g. [2022, 2023] (optional, default 2024): defines the is2024Period column, saved in the meta tree
 #
 # File configs are listed in an analysis config (config/analyses/*.yaml), or given with
 # ./analysis --file-config <path>. A run number must not appear in two file configs of one job.
@@ -32,6 +34,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_xing_angle_caloNu_sibyll_k
   200138:
     data_paths:
@@ -40,6 +43,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_xing_angle_caloNu_epos_pi
   200139:
     data_paths:
@@ -48,6 +52,7 @@ runs:
     is_nominal: true
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_xing_angle_caloNu_epos_k
   200140:
     data_paths:
@@ -56,6 +61,7 @@ runs:
     is_nominal: true
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_xing_angle_caloNu_qgsjet_pi
   200141:
     data_paths:
@@ -64,6 +70,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_xing_angle_caloNu_qgsjet_k
   200142:
     data_paths:
@@ -72,6 +79,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_xing_angle_caloNu_pythia_forward_pi
   200143:
     data_paths:
@@ -80,6 +88,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_xing_angle_caloNu_pythia_forward_k
   200144:
     data_paths:
@@ -88,6 +97,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_xing_angle_caloNu_powheg_pythia_charm_min
   200145:
     data_paths:
@@ -96,6 +106,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_xing_angle_caloNu_powheg_pythia_charm_central
   200146:
     data_paths:
@@ -104,6 +115,7 @@ runs:
     is_nominal: true
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_xing_angle_caloNu_powheg_pythia_charm_max
   200147:
     data_paths:
@@ -112,6 +124,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
 
   # ── Geant4 physics list variations ────────────────────────────────────────
   # MC24_Genie_24_CaloNu_epos_pi_FTF_BIC
@@ -122,6 +135,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_CaloNu_epos_k_FTF_BIC
   200173:
     data_paths:
@@ -130,6 +144,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_CaloNu_charm_central_FTF_BIC
   200174:
     data_paths:
@@ -138,6 +153,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_CaloNu_epos_pi_FTFP_INCLXX
   200175:
     data_paths:
@@ -146,6 +162,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_CaloNu_epos_k_FTFP_INCLXX
   200176:
     data_paths:
@@ -154,6 +171,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_CaloNu_charm_central_FTFP_INCLXX
   200177:
     data_paths:
@@ -162,6 +180,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_CaloNu_epos_pi_FTFP_BERT_HP_JEFF33
   200178:
     data_paths:
@@ -170,6 +189,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_CaloNu_epos_k_FTFP_BERT_HP_JEFF33
   200179:
     data_paths:
@@ -178,6 +198,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_CaloNu_charm_central_FTFP_BERT_HP_JEFF33
   200180:
     data_paths:
@@ -186,6 +207,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_CaloNu_epos_pi_FTFP_BERT_HP_ENDFB8
   200181:
     data_paths:
@@ -194,6 +216,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_CaloNu_epos_k_FTFP_BERT_HP_ENDFB8
   200182:
     data_paths:
@@ -202,6 +225,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
   # MC24_Genie_24_CaloNu_charm_central_FTFP_BERT_HP_ENDFB8
   200183:
     data_paths:
@@ -210,6 +234,7 @@ runs:
     is_nominal: false
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
 
   2001391:
     data_paths:
@@ -218,6 +243,7 @@ runs:
     is_nominal: true
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024
 
   2001392:
     data_paths:
@@ -226,3 +252,4 @@ runs:
     is_nominal: true
     geometry: CaloNu
     lumi_sample: 10000   # fb^-1
+    years: 2024

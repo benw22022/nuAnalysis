@@ -116,6 +116,58 @@ namespace ConfigUtils {
         throw std::runtime_error(context + ": geometry '" + name + "' must be one of " + allowed);
     }
 
+    namespace {
+        // Years must be 4-digit FASER data-taking years (from 2022)
+        int checkYear(long long year, const std::string& context) {
+            if (year < 2022 || year > 2099) {
+                throw std::runtime_error(context + ": year " + std::to_string(year) + " is not a valid year (2022 or later)");
+            }
+            return static_cast<int>(year);
+        }
+        std::vector<int> sortedUnique(std::vector<int> years, const std::string& context) {
+            if (years.empty()) throw std::runtime_error(context + ": years is empty");
+            std::sort(years.begin(), years.end());
+            years.erase(std::unique(years.begin(), years.end()), years.end());
+            return years;
+        }
+    }
+
+    std::vector<int> parseYears(const std::string& text, const std::string& context) {
+        std::vector<int> years;
+        std::stringstream ss(text);
+        std::string item;
+        while (std::getline(ss, item, ',')) {
+            const auto b = item.find_first_not_of(" \t"), e = item.find_last_not_of(" \t");
+            const std::string word = b == std::string::npos ? "" : item.substr(b, e - b + 1);
+            if (word.empty() || word.find_first_not_of("0123456789") != std::string::npos) {
+                throw std::runtime_error(context + ": years '" + text + "' must be a year or a comma-separated list of years (e.g. 2022, 2023)");
+            }
+            years.push_back(checkYear(std::stoll(word), context));
+        }
+        return sortedUnique(years, context);
+    }
+
+    std::string joinYears(const std::vector<int>& years) {
+        std::string out;
+        for (int y : years) out += (out.empty() ? "" : ",") + std::to_string(y);
+        return out;
+    }
+
+    // 'years' of a file config run: a year (2022), a list ([2022, 2023]) or a comma-separated string (2022, 2023)
+    static std::vector<int> readYears(const YAML::Node& node, const std::string& context) {
+        const std::string ctx = context + lineOf(node);
+        if (node.IsSequence()) {
+            std::vector<int> years;
+            for (const auto& y : node) {
+                std::vector<int> one = parseYears(y.as<std::string>(), ctx);
+                years.insert(years.end(), one.begin(), one.end());
+            }
+            return sortedUnique(years, ctx);
+        }
+        if (node.IsScalar()) return parseYears(node.as<std::string>(), ctx);
+        throw std::runtime_error(ctx + ": years must be a year, a list of years or a comma-separated list");
+    }
+
     FileConfig readFileConfig(const std::string& configPath) { return readFileConfig({configFilePart(configPath)}); }
 
     FileConfig readFileConfig(const std::vector<ConfigPart>& parts) {
@@ -153,7 +205,7 @@ namespace ConfigUtils {
                 if (!cfg.IsMap()) {
                     throw std::runtime_error(context + ": expected a map with data_paths / waveform_paths");
                 }
-                warnUnknownKeys(cfg, {"data_paths", "waveform_paths", "description", "is_nominal", "lumi_sample", "geometry"}, context);
+                warnUnknownKeys(cfg, {"data_paths", "waveform_paths", "description", "is_nominal", "lumi_sample", "geometry", "years"}, context);
 
                 RunFiles files;
                 files.dataPaths     = getRequired<std::vector<std::string>>(cfg, "data_paths", context);
@@ -170,6 +222,8 @@ namespace ConfigUtils {
                 if (cfg["geometry"] && !cfg["geometry"].IsNull()) {
                     files.geometry = canonicalGeometry(getRequired<std::string>(cfg, "geometry", context), context + lineOf(cfg["geometry"]));
                 }
+
+                if (cfg["years"] && !cfg["years"].IsNull()) files.years = readYears(cfg["years"], context);
 
                 if (files.dataPaths.empty()) {
                     throw std::runtime_error(context + ": data_paths is empty");

@@ -37,6 +37,7 @@ int main(int argc, char* argv[]) {
     std::vector<std::string> inputDirs;
     std::vector<std::string> auxDirs;
     std::string geometryOverride;   // --geometry: replaces the file config geometry (isCaloNuPeriod)
+    std::vector<int> yearsOverride; // --years: replaces the file config years (is2024Period)
 
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
@@ -149,6 +150,18 @@ int main(int argc, char* argv[]) {
                 return 1;
             }
 
+        } else if (arg == "--years") {
+            if (i + 1 >= argc) {
+                ERROR("Error: --years requires an argument (e.g. 2024 or 2022,2023).");
+                return 1;
+            }
+            try {
+                yearsOverride = ConfigUtils::parseYears(argv[++i], "--years");
+            } catch (const std::exception& e) {
+                ERROR("Error: ", e.what());
+                return 1;
+            }
+
         } else if (arg == "--no-reduced-charge") {
             useReducedCharge = false;
             INFO("Reduced charge disabled: aux files will not be loaded and the VetoNu veto will use the raw charge.");
@@ -181,7 +194,7 @@ int main(int argc, char* argv[]) {
 
         } else {
             ERROR("Unknown argument: ", arg);
-            ERROR("Usage: ", argv[0], " (--run <run_number> | --input-dir <dir> [--aux-dir <dir>]) [--output <file>] [--analysis-config <yaml>] [--file-config <yaml>] [--grl-config <yaml>] [--output-config <yaml>] [--definitions-config <yaml>] [--categories-config <yaml>] [--cuts-config <yaml>] [-j [n]] [--isMC] [--no-reduced-charge] [--geometry FASERnu|CaloNu] [-v]");
+            ERROR("Usage: ", argv[0], " (--run <run_number> | --input-dir <dir> [--aux-dir <dir>]) [--output <file>] [--analysis-config <yaml>] [--file-config <yaml>] [--grl-config <yaml>] [--output-config <yaml>] [--definitions-config <yaml>] [--categories-config <yaml>] [--cuts-config <yaml>] [-j [n]] [--isMC] [--no-reduced-charge] [--geometry FASERnu|CaloNu] [--years <y1,y2,...>] [-v]");
             return 1;
         }
     }
@@ -197,7 +210,7 @@ int main(int argc, char* argv[]) {
     }
     if (runNumber == -1 && !useInputDirs) {
         ERROR("Error: --run <number> or --input-dir <dir> is required.");
-        ERROR("Usage: ", argv[0], " (--run <run_number> | --input-dir <dir> [--aux-dir <dir>]) [--output <file>] [--analysis-config <yaml>] [--file-config <yaml>] [--grl-config <yaml>] [--output-config <yaml>] [--definitions-config <yaml>] [--categories-config <yaml>] [--cuts-config <yaml>] [-j [n]] [--isMC] [--no-reduced-charge] [--geometry FASERnu|CaloNu] [-v]");
+        ERROR("Usage: ", argv[0], " (--run <run_number> | --input-dir <dir> [--aux-dir <dir>]) [--output <file>] [--analysis-config <yaml>] [--file-config <yaml>] [--grl-config <yaml>] [--output-config <yaml>] [--definitions-config <yaml>] [--categories-config <yaml>] [--cuts-config <yaml>] [-j [n]] [--isMC] [--no-reduced-charge] [--geometry FASERnu|CaloNu] [--years <y1,y2,...>] [-v]");
         return 1;
     }
 
@@ -339,6 +352,7 @@ int main(int argc, char* argv[]) {
     analysis.setRunNumbers(runNumbers);
     analysis.setRunFiles(fileConfig);
     analysis.setGeometryOverride(geometryOverride);
+    analysis.setYearsOverride(yearsOverride);
     analysis.setEventIDColumns(eventIDColumns);   // description / is_nominal / lumi_sample for the meta tree
     analysis.setOutputColumns(outputConfig);
     analysis.setDefinitions(definitions);

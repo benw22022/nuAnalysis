@@ -732,6 +732,43 @@ void Analysis::defineGeometryColumns() {
     }
 }
 
+// is2024Period: true if the years of the run include 2024 (data and MC). Same logic as defineGeometryColumns:
+// the years of each run of this job are, in order of priority: --years; the 'years' of its file config entry
+// (default 2024 if not given); 2024 with a warning if the run is not in the file config (e.g. --input-dir
+// without --years). A constant if all runs agree, otherwise looked up from the run column.
+void Analysis::defineYearColumns() {
+    m_yearsOfRun.clear();
+    for (int run : m_runNumbers) {
+        const auto it = m_runFiles.find(run);
+        std::vector<int> years;
+        if (!m_yearsOverride.empty()) {
+            years = m_yearsOverride;
+            if (it != m_runFiles.end() && it->second.years != years) {
+                WARNING("Run ", run, ": --years ", ConfigUtils::joinYears(years), " replaces the file config years ", ConfigUtils::joinYears(it->second.years));
+            }
+        } else if (it != m_runFiles.end()) {
+            years = it->second.years;
+        } else {
+            years = {2024};
+            WARNING("Run ", run, " is not in the file config and no --years was given: assuming 2024 (is2024Period = true)");
+        }
+        m_yearsOfRun[run] = years;
+        INFO("Run ", run, ": years ", ConfigUtils::joinYears(years));
+    }
+    std::set<int> runs2024;
+    for (const auto& [run, years] : m_yearsOfRun) {
+        if (std::find(years.begin(), years.end(), 2024) != years.end()) runs2024.insert(run);
+    }
+
+    if (runs2024.empty() || runs2024.size() == m_yearsOfRun.size()) {
+        const bool is2024 = !runs2024.empty();
+        Define("is2024Period", [is2024]() { return is2024; }, {}, ALL, "years");
+    } else {
+        WARNING("This job has runs from different years: is2024Period is looked up from the run column");
+        Define("is2024Period", [runs2024](Int_t run) { return runs2024.count(run) > 0; }, {"run"}, ALL, "years");
+    }
+}
+
 // Main setup function that builds the dataframe and sets up the aux chain if present
 void Analysis::BuildDataFrame() {
 
@@ -763,8 +800,7 @@ void Analysis::BuildDataFrame() {
     // All other definitions are in config/definitions.yaml (applied at the end of this function).
     // Run periods
     defineGeometryColumns();   // isCaloNuPeriod, from the file config
-    Define("is2024Period", "run >= 1.2e4", DATA);
-    Define("is2024Period", "(200091 < run && run < 200101) || (200160 <= run && run <= 200171) || (200137 <= run && run <= 200147) || (200172 <= run && run <= 200183)", MC);
+    defineYearColumns();       // is2024Period, from the file config
 
     // Scintillator status flags (data only; used by the built-in GoodScintillatorStatus)
     if (!isMC) {
@@ -1294,6 +1330,7 @@ void Analysis::Run(TString outputFileName) {
         std::vector<int>   isNominalBranch;      // 1 / 0, -1 if not given (e.g. data)
         std::vector<float> lumiSampleBranch;     // fb^-1, -1 if not given (e.g. data)
         std::vector<std::string> geometryBranch; // geometry used for isCaloNuPeriod (see defineGeometryColumns)
+        std::vector<std::string> yearsBranch;    // years used for is2024Period, e.g. "2022,2023" (see defineYearColumns)
         for (const auto& run : runBranch) {
             const auto it = m_runFiles.find(run);
             const bool known = it != m_runFiles.end();
@@ -1302,6 +1339,8 @@ void Analysis::Run(TString outputFileName) {
             lumiSampleBranch.push_back(known && it->second.lumiSample ? static_cast<float>(*it->second.lumiSample) : -1.f);
             const auto g = m_geometryOfRun.find(run);
             geometryBranch.push_back(g != m_geometryOfRun.end() ? g->second : "");
+            const auto y = m_yearsOfRun.find(run);
+            yearsBranch.push_back(y != m_yearsOfRun.end() ? ConfigUtils::joinYears(y->second) : "");
             if (known && !it->second.description.empty()) INFO("Run ", run, ": ", it->second.description);
         }
 
@@ -1312,6 +1351,7 @@ void Analysis::Run(TString outputFileName) {
         meta_tree->Branch("is_nominal",     &isNominalBranch);
         meta_tree->Branch("lumi_sample",    &lumiSampleBranch);   // generated luminosity of MC samples, fb^-1
         meta_tree->Branch("geometry",       &geometryBranch);     // detector geometry (defines isCaloNuPeriod)
+        meta_tree->Branch("years",          &yearsBranch);        // data-taking years, e.g. "2022,2023" (defines is2024Period)
         meta_tree->Fill();
         meta_tree->Write();
         INFO("Saved metadata tree with ", runBranch.size(), " run(s).");

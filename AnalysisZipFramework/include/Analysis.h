@@ -53,6 +53,8 @@ class Analysis {
         void setRunFiles(const ConfigUtils::FileConfig& files) { m_runFiles = files; }
         // --geometry: geometry of all runs of this job, replacing the file config (needed with --input-dir)
         void setGeometryOverride(const std::string& geometry) { m_geometryOverride = geometry; }
+        // --years: data-taking years of all runs of this job, replacing the file config (needed with --input-dir)
+        void setYearsOverride(const std::vector<int>& years) { m_yearsOverride = years; }
 
         // Extra columns for the eventID_pass tree (analysis config section EventID_pass)
         void setEventIDColumns(const ConfigUtils::EventIDColumnsConfig& config) { m_eventIDColumns = config; }
@@ -157,6 +159,8 @@ class Analysis {
         ConfigUtils::FileConfig m_runFiles;
         std::string m_geometryOverride;              // --geometry (empty: from the file config)
         std::map<int, std::string> m_geometryOfRun;  // geometry used for each run of the job (meta tree)
+        std::vector<int> m_yearsOverride;            // --years (empty: from the file config)
+        std::map<int, std::vector<int>> m_yearsOfRun; // years used for each run of the job (meta tree)
         std::optional<ConfigUtils::EventIDColumnsConfig> m_eventIDColumns;
 
         std::optional<ConfigUtils::OutputColumnsConfig> m_outputColumnsConfig;
@@ -175,6 +179,8 @@ class Analysis {
         void defineGRLTimeColumns();
         // isCaloNuPeriod from the file config 'geometry' of the runs of this job (see Analyis.cxx)
         void defineGeometryColumns();
+        // is2024Period from the file config 'years' of the runs of this job (see Analyis.cxx)
+        void defineYearColumns();
         // Path of the RDFDefines.h used for the JIT-compiled expressions (see Analyis.cxx); records it in the config tree
         std::string findRDFDefines();
         // Throws if a data job without GRL uses GoodTimes / ExcludedTimes in `expression`

@@ -83,6 +83,8 @@ FILE_CONFIG_HEADER = """\
 #     lumi_sample:     generated luminosity of an MC sample in fb^-1 (optional, saved in the meta tree)
 #     geometry:        detector geometry, FASERnu or CaloNu (optional, default FASERnu): defines the
 #                      isCaloNuPeriod column, saved in the meta tree
+#     years:           data-taking year(s) of the run, or that an MC sample describes: a year or a list,
+#                      e.g. [2022, 2023] (optional, default 2024): defines the is2024Period column, saved in the meta tree
 #
 # File configs are listed in an analysis config (config/analyses/*.yaml), or given with
 # ./analysis --file-config <path>. A run number must not appear in two file configs of one job.
@@ -115,7 +117,7 @@ def write_file_config_yaml(groups, path, header=FILE_CONFIG_HEADER, extra_commen
     Write a file config as YAML.
       groups: list of (group comment, {run number: run config}); each group gets a comment header.
       run config: data_paths (list); optional waveform_paths (list, omitted if empty), description (str),
-                  is_nominal (bool), geometry (str), lumi_sample (number, fb^-1) and comment (str, written above the run).
+                  is_nominal (bool), geometry (str), lumi_sample (number, fb^-1), years (list of int) and comment (str, written above the run).
     Written by hand (no PyYAML needed) so that the comments and layout are preserved.
     Strings are double-quoted (json.dumps quoting is valid YAML).
     """
@@ -146,6 +148,9 @@ def write_file_config_yaml(groups, path, header=FILE_CONFIG_HEADER, extra_commen
                 lines.append(f"    geometry: {cfg['geometry']}")
             if "lumi_sample" in cfg:
                 lines.append(f"    lumi_sample: {cfg['lumi_sample']:g}   # fb^-1")
+            if cfg.get("years"):
+                years = [int(y) for y in cfg["years"]]
+                lines.append(f"    years: {years[0]}" if len(years) == 1 else f"    years: [{', '.join(map(str, years))}]")
 
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(path, "w") as f:
@@ -197,7 +202,8 @@ def main():
             for run, d in run_dirs(directory, args.eos_mount).items():
                 run_cfg[run] = {"data_paths": [info["server"] + d + "/*.root"],
                                 "waveform_paths": [waveforms[run]] if run in waveforms else [],
-                                "geometry": geometry(run)}
+                                "geometry": geometry(run),
+                                "years": [year]}
                 if run not in waveforms:
                     print(f"Warning: no waveform (aux) files for {reco_type} run {run}")
             path = os.path.join(args.output_dir, "files", reco_type, f"{year}.yaml")

@@ -12,6 +12,8 @@
 #     lumi_sample:     generated luminosity of an MC sample in fb^-1 (optional, saved in the meta tree)
 #     geometry:        detector geometry, FASERnu or CaloNu (optional, default FASERnu): defines the
 #                      isCaloNuPeriod column, saved in the meta tree
+#     years:           data-taking year(s) of the run, or that an MC sample describes: a year or a list,
+#                      e.g. [2022, 2023] (optional, default 2024): defines the is2024Period column, saved in the meta tree
 #
 # File configs are listed in an analysis config (config/analyses/*.yaml), or given with
 # ./analysis --file-config <path>. A run number must not appear in two file configs of one job.
@@ -32,6 +34,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_sibyll_k
   200081:
     data_paths:
@@ -40,6 +43,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_epos_pi
   200082:
     data_paths:
@@ -48,6 +52,7 @@ runs:
     is_nominal: true
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_epos_k
   200083:
     data_paths:
@@ -56,6 +61,7 @@ runs:
     is_nominal: true
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_qgsjet_pi
   200084:
     data_paths:
@@ -64,6 +70,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_qgsjet_k
   200085:
     data_paths:
@@ -72,6 +79,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_pythia_forward_pi
   200086:
     data_paths:
@@ -80,6 +88,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_pythia_forward_k
   200087:
     data_paths:
@@ -88,6 +97,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_powheg_pythia_charm_min
   200088:
     data_paths:
@@ -96,6 +106,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_powheg_pythia_charm_central
   200089:
     data_paths:
@@ -104,6 +115,7 @@ runs:
     is_nominal: true
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_powheg_pythia_charm_max
   200090:
     data_paths:
@@ -112,6 +124,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
 
   # ── Geant4 physics list variations ────────────────────────────────────────
   # MC24_Genie_epos_pi_FTF_BIC
@@ -122,6 +135,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_epos_k_FTF_BIC
   200105:
     data_paths:
@@ -130,6 +144,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_charm_central_FTF_BIC
   200106:
     data_paths:
@@ -138,6 +153,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_epos_pi_FTFP_INCLXX
   200107:
     data_paths:
@@ -146,6 +162,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_epos_k_FTFP_INCLXX
   200108:
     data_paths:
@@ -154,6 +171,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_charm_central_FTFP_INCLXX
   200109:
     data_paths:
@@ -162,6 +180,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_epos_pi_FTFP_BERT_HP_JEFF33
   200110:
     data_paths:
@@ -170,6 +189,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_epos_k_FTFP_BERT_HP_JEFF33
   200111:
     data_paths:
@@ -178,6 +198,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_charm_central_FTFP_BERT_HP_JEFF33
   200112:
     data_paths:
@@ -186,6 +207,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_epos_pi_FTFP_BERT_HP_ENDFB8
   200113:
     data_paths:
@@ -194,6 +216,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_epos_k_FTFP_BERT_HP_ENDFB8
   200114:
     data_paths:
@@ -202,6 +225,7 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
   # MC24_Genie_charm_central_FTFP_BERT_HP_ENDFB8
   200115:
     data_paths:
@@ -210,3 +234,4 @@ runs:
     is_nominal: false
     geometry: FASERnu
     lumi_sample: 10000   # fb^-1
+    years: [2022, 2023]
