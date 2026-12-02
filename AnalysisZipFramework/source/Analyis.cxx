@@ -334,6 +334,22 @@ void Analysis::bookHistogram(const ConfigUtils::HistogramConfig& cfg, ROOT::RDF:
         ++m_nHistSkipped;
         return;
     }
+
+    // Histogram cut: an unnamed Filter on a branch of the graph, so it only selects the events filling this
+    // histogram (and its MC category copies); it does not appear in the cutflow or change anything else.
+    if (cfg.cut) {
+        const std::string what = "histogram '" + cfg.name + "': cut";
+        if (const auto selected = categoryDataType(cfg.cut->dataType)) {
+            // data_type signal / background / other / <category>: only applied to events of those categories
+            if (!selected->empty()) fillNode = fillNode.Filter("!(" + categoryFlagsOr(*selected) + ") || (" + cfg.cut->expression + ")");
+            else DEBUG("Histogram ", cfg.name, ": cut not applied (data_type ", cfg.cut->dataType, ": no such MC category for this sample)");
+        } else if (appliesTo(parseDataType(cfg.cut->dataType))) {
+            checkGRLColumnsAvailable(cfg.cut->expression, m_selection->sourcePath + ": " + what);
+            fillNode = fillNode.Filter(cfg.cut->expression);
+        } else {
+            DEBUG("Histogram ", cfg.name, ": cut not applied (data_type ", cfg.cut->dataType, ")");
+        }
+    }
     for (const auto* axis : {&cfg.x, cfg.y ? &*cfg.y : nullptr}) {
         if (axis && !isColumnDefined(axis->variable)) {
             WARNING("Histogram '", cfg.name, "': column '", axis->variable, "' does not exist in the dataframe. Histogram not booked.");

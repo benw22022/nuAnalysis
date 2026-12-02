@@ -211,12 +211,17 @@ Cuts:
         data_type: ALL            # optional
         x: {variable: LeadTrack_pz0, bins: 100, min: 0, max: 5000}
         y: {variable: LeadTrack_Theta, edges: [0, 5, 10, 25, 50]}   # optional: makes it 2D
+        cut:                      # optional: selection for this histogram only (or just cut: "<expression>")
+          expression: "(!isCaloNuPeriod) || !inCaloNuPMT"
+          data_type: MC           # optional: samples the cut is applied to (default ALL)
     n_minus_1:                    # optional: N-1 histograms (all other applied cuts, not this one)
       - name: LeadTrack_pz0_Nminus1
         x: {variable: LeadTrack_pz0, bins: 100, min: 0, max: 5000}
 ```
 
 Each histogram axis has either `bins`/`min`/`max` or `edges`. Add `log: true` to `bins`/`min`/`max` for logarithmic binning (bins of equal width in log10, e.g. `x: {variable: VetoNu0_reduced_charge, bins: 100, min: 0.1, max: 2500, log: true}`): `min` must be > 0, and values below `min` (including zero and negative values) go to the underflow bin. Histogram names must be unique (across `Histograms`, `histograms` and `n_minus_1`).
+
+Any histogram (in `Histograms`, `histograms` or `n_minus_1`) can have a `cut`: only events passing it fill that histogram (and its MC category copies). It is applied on a separate branch of the RDataFrame graph, so it does not appear in the cutflow and does not change the selection, the other histograms or the saved trees. `cut` is either an expression or `{expression, data_type}`: `data_type` (ALL, DATA, MC or an MC category data type, default ALL) chooses the samples the cut is applied to, as for cuts; on other samples the histogram is still filled, without the cut. Whether the histogram is booked at all is set by the histogram's own `data_type`/`requires`.
 
 `n_minus_1` histograms are N-1 plots: they are filled with every event that passes all the *other* cuts applied to the sample (anywhere in the list, before or after this cut), with only this cut removed. They take the same options as other histograms and are written to `histograms/n_minus_1/` in the output file. They are filled in the same event loop as everything else and do not change the cutflow. If the cut itself is not applied to the sample (`data_type`/`requires`), its N-1 histograms are skipped. Histograms attached to a cut are booked at that point of the selection even if the cut itself is not applied to the current sample; they follow their own `data_type`/`requires`. Quote expressions, especially ones starting with `!` (YAML reads an unquoted leading `!` as a tag). The header of `config/cuts.yaml` documents all options.
 

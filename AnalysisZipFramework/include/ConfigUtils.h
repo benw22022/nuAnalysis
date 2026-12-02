@@ -116,6 +116,13 @@ namespace ConfigUtils {
         bool hasEdges() const { return !edges.empty(); }
     };
 
+    // Selection applied only to the events filling one histogram (does not change the cutflow or anything else)
+    struct HistogramCutConfig {
+        std::string expression;             // RDataFrame filter expression
+        std::string dataType{"ALL"};        // samples the cut is applied to (ALL, DATA, MC or an MC category data type);
+                                            // on other samples the histogram is filled without it
+    };
+
     struct HistogramConfig {
         std::string name;                   // unique in the whole config (used as the object name in the output file)
         std::string title;                  // defaults to name
@@ -124,6 +131,7 @@ namespace ConfigUtils {
         AxisConfig x;
         std::optional<AxisConfig> y;        // 2D if set
         bool split{true};                   // on MC: also book one copy per MC category (categories.yaml)
+        std::optional<HistogramCutConfig> cut;  // optional selection for this histogram only
     };
 
     struct CutConfig {

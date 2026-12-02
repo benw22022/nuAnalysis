@@ -176,10 +176,11 @@ namespace ConfigUtils {
         for (const auto& p : parts) {
             INFO("Reading file config from ", p.origin, "...");
             requireMapOrEmpty(p);
-            YAML::Node runs = p.node;           // inline entry: run number -> {data_paths, waveform_paths}
+            // Copy-construct (do not assign): assigning to a YAML::Node overwrites the node it refers to, and fails
+            // for a missing key of a const node
+            YAML::Node runs = p.isFile ? YAML::Node(p.node["runs"]) : p.node;           // inline entry: run number -> {data_paths, waveform_paths}
             if (p.isFile) {
                 warnUnknownKeys(p.node, {"runs"}, p.origin);
-                runs = p.node["runs"];
             }
             if (!runs || !runs.IsMap()) {
                 throw std::runtime_error(p.origin + ": expected " + (p.isFile ? "a 'runs:' map of " : "a map of ") +
@@ -246,10 +247,11 @@ namespace ConfigUtils {
         for (const auto& p : parts) {
             INFO("Reading output columns config from ", p.origin, "...");
             requireMapOrEmpty(p);
-            YAML::Node nt = p.node;             // inline entry: the settings of the nt tree
+            // Copy-construct (do not assign): assigning to a YAML::Node overwrites the node it refers to, and fails
+            // for a missing key of a const node
+            YAML::Node nt = p.isFile ? YAML::Node(p.node["nt"]) : p.node;             // inline entry: the settings of the nt tree
             if (p.isFile) {
                 warnUnknownKeys(p.node, {"nt"}, p.origin);
-                nt = p.node["nt"];
             }
             if (!nt || !nt.IsMap()) {
                 throw std::runtime_error(p.origin + (p.isFile ? ": expected an 'nt:' map (settings for the output nt tree)"
@@ -378,7 +380,7 @@ namespace ConfigUtils {
                 HistogramConfig h;
                 h.name = getRequired<std::string>(node, "name", context + ": histogram" + lineOf(node));
                 const std::string hctx = context + ": histogram '" + h.name + "'";
-                warnUnknownKeys(node, {"name", "title", "data_type", "requires", "x", "y", "split"}, hctx);
+                warnUnknownKeys(node, {"name", "title", "data_type", "requires", "x", "y", "split", "cut"}, hctx);
                 if (!usedNames.insert(h.name).second) throw std::runtime_error(hctx + lineOf(node) + " is defined more than once (histogram names must be unique)");
                 h.title    = getOptional<std::string>(node, "title", h.name, hctx);
                 h.dataType = readDataType(node, hctx, categoryTypes);
@@ -387,6 +389,25 @@ namespace ConfigUtils {
                 if (!node["x"]) throw std::runtime_error(hctx + ": missing required key 'x'" + lineOf(node));
                 h.x = readAxis(node["x"], hctx + ": x");
                 if (node["y"]) h.y = readAxis(node["y"], hctx + ": y");
+                if (node["cut"] && !node["cut"].IsNull()) {
+                    // cut: "<expression>"  or  cut: {expression: "...", data_type: MC}
+                    const YAML::Node& c = node["cut"];
+                    const std::string cctx = hctx + ": cut";
+                    HistogramCutConfig cut;
+                    if (c.IsScalar()) {
+                        cut.expression = c.as<std::string>();
+                    } else if (c.IsMap()) {
+                        warnUnknownKeys(c, {"expression", "data_type"}, cctx);
+                        cut.expression = getRequired<std::string>(c, "expression", cctx);
+                        cut.dataType   = readDataType(c, cctx, categoryTypes);
+                    } else {
+                        throw std::runtime_error(cctx + ": expected an expression or a map {expression, data_type}" + lineOf(c));
+                    }
+                    if (cut.expression.find_first_not_of(" \t\n") == std::string::npos) {
+                        throw std::runtime_error(cctx + ": expression is empty" + lineOf(c));
+                    }
+                    h.cut = cut;
+                }
                 out.push_back(h);
             }
             return out;
@@ -405,12 +426,13 @@ namespace ConfigUtils {
         for (const auto& p : parts) {
             INFO("Reading selection (cuts and histograms) config from ", p.origin, "...");
             requireMapOrEmpty(p);
-            YAML::Node cuts = p.node;                    // inline entry: <cut name>: {expression, ...}
+            // Copy-construct (do not assign): assigning to a YAML::Node overwrites the node it refers to, and fails
+            // for a missing key of a const node
+            YAML::Node cuts = p.isFile ? YAML::Node(p.node["Cuts"]) : p.node;                    // inline entry: <cut name>: {expression, ...}
             if (p.isFile) {
                 warnUnknownKeys(p.node, {"Cuts", "Histograms"}, p.origin);
                 const auto hists = readHistograms(p.node["Histograms"], p.origin + ": Histograms", histNames, categoryTypes);
                 config.histograms.insert(config.histograms.end(), hists.begin(), hists.end());
-                cuts = p.node["Cuts"];
             }
             if (!cuts || cuts.IsNull()) continue;
             if (!cuts.IsMap()) throw std::runtime_error(p.origin + ": " + (p.isFile ? "'Cuts' must be " : "expected ") +
@@ -457,10 +479,11 @@ namespace ConfigUtils {
         for (const auto& p : parts) {
             INFO("Reading definitions config from ", p.origin, "...");
             requireMapOrEmpty(p);
-            YAML::Node defs = p.node;                 // inline entry: <column name>: {expression, ...}
+            // Copy-construct (do not assign): assigning to a YAML::Node overwrites the node it refers to, and fails
+            // for a missing key of a const node
+            YAML::Node defs = p.isFile ? YAML::Node(p.node["Definitions"]) : p.node;                 // inline entry: <column name>: {expression, ...}
             if (p.isFile) {
                 warnUnknownKeys(p.node, {"Definitions"}, p.origin);
-                defs = p.node["Definitions"];
                 if (!defs || defs.IsNull()) {
                     WARNING(p.origin, ": no 'Definitions' found, no columns will be defined from this file.");
                     continue;
@@ -514,10 +537,11 @@ namespace ConfigUtils {
         for (const auto& p : parts) {
             INFO("Reading MC categories config from ", p.origin, "...");
             requireMapOrEmpty(p);
-            YAML::Node cats = p.node;                 // inline entry: <category name>: {expression, type, ...}
+            // Copy-construct (do not assign): assigning to a YAML::Node overwrites the node it refers to, and fails
+            // for a missing key of a const node
+            YAML::Node cats = p.isFile ? YAML::Node(p.node["Categories"]) : p.node;                 // inline entry: <category name>: {expression, type, ...}
             if (p.isFile) {
                 warnUnknownKeys(p.node, {"Categories"}, p.origin);
-                cats = p.node["Categories"];
                 if (!cats || cats.IsNull()) {
                     INFO(p.origin, ": no 'Categories' in this file.");
                     continue;
@@ -671,10 +695,11 @@ namespace ConfigUtils {
         for (const auto& p : parts) {
             INFO("Reading eventID_pass columns config from ", p.origin, "...");
             requireMapOrEmpty(p);
-            YAML::Node cols = p.node;           // inline entry: {keep, keep_mc, keep_data}
+            // Copy-construct (do not assign): assigning to a YAML::Node overwrites the node it refers to, and fails
+            // for a missing key of a const node
+            YAML::Node cols = p.isFile ? YAML::Node(p.node["eventID_pass"]) : p.node;           // inline entry: {keep, keep_mc, keep_data}
             if (p.isFile) {
                 warnUnknownKeys(p.node, {"eventID_pass"}, p.origin);
-                cols = p.node["eventID_pass"];
             }
             if (!cols || !cols.IsMap()) {
                 throw std::runtime_error(p.origin + (p.isFile ? ": expected an 'eventID_pass:' map with keep / keep_mc / keep_data"
