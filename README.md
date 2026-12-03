@@ -124,7 +124,7 @@ An analysis config lists the ones it uses (the same run number must not appear t
 runs:
   200139:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200139/bck/s0015/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200139/bck/s0015/*.root"
     description: "2024 CaloNu EPOS pi"
     is_nominal: true
     geometry: CaloNu

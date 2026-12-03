@@ -25,7 +25,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_sibyll_pi
   200137:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200137/bck/s0015/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200137/bck/s0015/*.root"
     description: "2024 CaloNu SIBYLL pi"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -34,7 +34,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_sibyll_k
   200138:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200138/bck/s0015/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200138/bck/s0015/*.root"
     description: "2024 CaloNu SIBYLL K"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -43,7 +43,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_epos_pi
   200139:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200139/bck/s0015/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200139/bck/s0015/*.root"
     description: "2024 CaloNu EPOS pi"
     is_nominal: true
     lumi_sample: 10000   # fb^-1
@@ -52,7 +52,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_epos_k
   200140:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200140/bck/s0015/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200140/bck/s0015/*.root"
     description: "2024 CaloNu EPOS K"
     is_nominal: true
     lumi_sample: 10000   # fb^-1
@@ -61,7 +61,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_qgsjet_pi
   200141:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200141/bck/s0015/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200141/bck/s0015/*.root"
     description: "2024 CaloNu QGSJET pi"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -70,7 +70,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_qgsjet_k
   200142:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200142/bck/s0015/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200142/bck/s0015/*.root"
     description: "2024 CaloNu QGSJET K"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -79,7 +79,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_pythia_forward_pi
   200143:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200143/bck/s0015/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200143/bck/s0015/*.root"
     description: "2024 CaloNu Pythia forward pi"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -88,7 +88,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_pythia_forward_k
   200144:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200144/bck/s0015/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200144/bck/s0015/*.root"
     description: "2024 CaloNu Pythia forward K"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -97,7 +97,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_powheg_pythia_charm_min
   200145:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200145/bck/s0015/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200145/bck/s0015/*.root"
     description: "2024 CaloNu POWHEG+Pythia charm min"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -106,7 +106,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_powheg_pythia_charm_central
   200146:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200146/bck/s0015/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200146/bck/s0015/*.root"
     description: "2024 CaloNu POWHEG+Pythia charm central"
     is_nominal: true
     lumi_sample: 10000   # fb^-1
@@ -115,7 +115,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_powheg_pythia_charm_max
   200147:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200147/bck/s0015/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200147/bck/s0015/*.root"
     description: "2024 CaloNu POWHEG+Pythia charm max"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -125,7 +125,7 @@ runs:
   # MC24_Genie_24_CaloNu_epos_pi_FTF_BIC
   200172:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200172/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200172/bck/master_dev/*.root"
     description: "2024 CaloNu EPOS pi, Geant4 FTF_BIC"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -134,7 +134,7 @@ runs:
   # MC24_Genie_24_CaloNu_epos_k_FTF_BIC
   200173:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200173/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200173/bck/master_dev/*.root"
     description: "2024 CaloNu EPOS K, Geant4 FTF_BIC"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -143,7 +143,7 @@ runs:
   # MC24_Genie_24_CaloNu_charm_central_FTF_BIC
   200174:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200174/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200174/bck/master_dev/*.root"
     description: "2024 CaloNu POWHEG+Pythia charm central, Geant4 FTF_BIC"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -152,7 +152,7 @@ runs:
   # MC24_Genie_24_CaloNu_epos_pi_FTFP_INCLXX
   200175:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200175/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200175/bck/master_dev/*.root"
     description: "2024 CaloNu EPOS pi, Geant4 FTFP_INCLXX"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -161,7 +161,7 @@ runs:
   # MC24_Genie_24_CaloNu_epos_k_FTFP_INCLXX
   200176:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200176/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200176/bck/master_dev/*.root"
     description: "2024 CaloNu EPOS K, Geant4 FTFP_INCLXX"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -170,7 +170,7 @@ runs:
   # MC24_Genie_24_CaloNu_charm_central_FTFP_INCLXX
   200177:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200177/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200177/bck/master_dev/*.root"
     description: "2024 CaloNu POWHEG+Pythia charm central, Geant4 FTFP_INCLXX"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -179,7 +179,7 @@ runs:
   # MC24_Genie_24_CaloNu_epos_pi_FTFP_BERT_HP_JEFF33
   200178:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200178/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200178/bck/master_dev/*.root"
     description: "2024 CaloNu EPOS pi, Geant4 FTFP_BERT_HP_JEFF33"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -188,7 +188,7 @@ runs:
   # MC24_Genie_24_CaloNu_epos_k_FTFP_BERT_HP_JEFF33
   200179:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200179/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200179/bck/master_dev/*.root"
     description: "2024 CaloNu EPOS K, Geant4 FTFP_BERT_HP_JEFF33"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -197,7 +197,7 @@ runs:
   # MC24_Genie_24_CaloNu_charm_central_FTFP_BERT_HP_JEFF33
   200180:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200180/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200180/bck/master_dev/*.root"
     description: "2024 CaloNu POWHEG+Pythia charm central, Geant4 FTFP_BERT_HP_JEFF33"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -206,7 +206,7 @@ runs:
   # MC24_Genie_24_CaloNu_epos_pi_FTFP_BERT_HP_ENDFB8
   200181:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200181/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200181/bck/master_dev/*.root"
     description: "2024 CaloNu EPOS pi, Geant4 FTFP_BERT_HP_ENDFB8"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -215,7 +215,7 @@ runs:
   # MC24_Genie_24_CaloNu_epos_k_FTFP_BERT_HP_ENDFB8
   200182:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200182/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200182/bck/master_dev/*.root"
     description: "2024 CaloNu EPOS K, Geant4 FTFP_BERT_HP_ENDFB8"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -224,7 +224,7 @@ runs:
   # MC24_Genie_24_CaloNu_charm_central_FTFP_BERT_HP_ENDFB8
   200183:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200183/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200183/bck/master_dev/*.root"
     description: "2024 CaloNu POWHEG+Pythia charm central, Geant4 FTFP_BERT_HP_ENDFB8"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -233,21 +233,21 @@ runs:
 
   # 2001391:
   #   data_paths:
-  #     - "root://eospublic.cern.ch//eos/experiment/faser/data0/sim/mc24/genie/200139/bck/caloNu/*"
+  #     - "root://eospublic.cern.ch//eos/experiment/faser/data0/sim/mc24/genie/200139/bck/caloNu/*.root"
   #   description: "2024 CaloNu EPOS pi - Pawan's version"
   #   is_nominal: true
   #   lumi_sample: 10000   # fb^-1
 
   # 2001392:
   #   data_paths:
-  #     - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200139/bck/s0015a/*"
+  #     - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200139/bck/s0015a/*.root"
   #   description: "2024 CaloNu EPOS pi - Tobis's version"
   #   is_nominal: true
   #   lumi_sample: 10000   # fb^-1
 
   # 2001393:
   #   data_paths:
-  #     - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200139/bck/s0015b/*"
+  #     - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200139/bck/s0015b/*.root"
   #   description: "2024 CaloNu EPOS pi - Tobis's new version"
   #   is_nominal: true
   #   lumi_sample: 10000   # fb^-1
@@ -257,7 +257,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_sibyll_pi
   2001371:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200137/bck/s0015b/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200137/bck/s0015b/*.root"
     description: "2024 CaloNu SIBYLL pi  - Tobis's new version"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -266,7 +266,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_sibyll_k
   2001381:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200138/bck/s0015b/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200138/bck/s0015b/*.root"
     description: "2024 CaloNu SIBYLL K - Tobis's new version"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -275,7 +275,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_epos_pi
   2001391:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200139/bck/s0015b/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200139/bck/s0015b/*.root"
     description: "2024 CaloNu EPOS pi - Tobis's new version"
     is_nominal: true
     lumi_sample: 10000   # fb^-1
@@ -284,7 +284,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_epos_k
   2001401:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200140/bck/s0015b/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200140/bck/s0015b/*.root"
     description: "2024 CaloNu EPOS K  - Tobis's new version"
     is_nominal: true
     lumi_sample: 10000   # fb^-1
@@ -293,7 +293,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_qgsjet_pi
   2001411:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200141/bck/s0015b/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200141/bck/s0015b/*.root"
     description: "2024 CaloNu QGSJET pi - Tobis's new version"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -302,7 +302,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_qgsjet_k
   2001421:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200142/bck/s0015b/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200142/bck/s0015b/*.root"
     description: "2024 CaloNu QGSJET K - Tobis's new version"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -311,7 +311,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_pythia_forward_pi
   2001431:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200143/bck/s0015b/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200143/bck/s0015b/*.root"
     description: "2024 CaloNu Pythia forward pi  - Tobis's new version"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -320,7 +320,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_pythia_forward_k
   2001441:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200144/bck/s0015b/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200144/bck/s0015b/*.root"
     description: "2024 CaloNu Pythia forward K - Tobis's new version"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -329,7 +329,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_powheg_pythia_charm_min
   2001451:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200145/bck/s0015b/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200145/bck/s0015b/*.root"
     description: "2024 CaloNu POWHEG+Pythia charm min - Tobis's new version"
     is_nominal: false
     lumi_sample: 10000   # fb^-1
@@ -338,7 +338,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_powheg_pythia_charm_central
   2001461:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200146/bck/s0015b/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200146/bck/s0015b/*.root"
     description: "2024 CaloNu POWHEG+Pythia charm central - Tobis's new version"
     is_nominal: true
     lumi_sample: 10000   # fb^-1
@@ -347,7 +347,7 @@ runs:
   # MC24_Genie_24_xing_angle_caloNu_powheg_pythia_charm_max
   2001471:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200147/bck/s0015b/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200147/bck/s0015b/*.root"
     description: "2024 CaloNu POWHEG+Pythia charm max - Tobis's new version"
     is_nominal: false
     lumi_sample: 10000   # fb^-1

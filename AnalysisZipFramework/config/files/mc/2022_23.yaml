@@ -29,7 +29,7 @@ runs:
   # MC24_Genie_sibyll_pi
   200080:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200080/bck/s0014/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200080/bck/s0014/*.root"
     description: "2022/23 SIBYLL pi"
     is_nominal: false
     geometry: FASERnu
@@ -38,7 +38,7 @@ runs:
   # MC24_Genie_sibyll_k
   200081:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200081/bck/s0014/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200081/bck/s0014/*.root"
     description: "2022/23 SIBYLL K"
     is_nominal: false
     geometry: FASERnu
@@ -47,7 +47,7 @@ runs:
   # MC24_Genie_epos_pi
   200082:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200082/bck/s0014/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200082/bck/s0014/*.root"
     description: "2022/23 EPOS pi"
     is_nominal: true
     geometry: FASERnu
@@ -56,7 +56,7 @@ runs:
   # MC24_Genie_epos_k
   200083:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200083/bck/s0014/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200083/bck/s0014/*.root"
     description: "2022/23 EPOS K"
     is_nominal: true
     geometry: FASERnu
@@ -65,7 +65,7 @@ runs:
   # MC24_Genie_qgsjet_pi
   200084:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200084/bck/s0014/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200084/bck/s0014/*.root"
     description: "2022/23 QGSJET pi"
     is_nominal: false
     geometry: FASERnu
@@ -74,7 +74,7 @@ runs:
   # MC24_Genie_qgsjet_k
   200085:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200085/bck/s0014/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200085/bck/s0014/*.root"
     description: "2022/23 QGSJET K"
     is_nominal: false
     geometry: FASERnu
@@ -83,7 +83,7 @@ runs:
   # MC24_Genie_pythia_forward_pi
   200086:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200086/bck/s0014/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200086/bck/s0014/*.root"
     description: "2022/23 Pythia forward pi"
     is_nominal: false
     geometry: FASERnu
@@ -92,7 +92,7 @@ runs:
   # MC24_Genie_pythia_forward_k
   200087:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200087/bck/s0014/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200087/bck/s0014/*.root"
     description: "2022/23 Pythia forward K"
     is_nominal: false
     geometry: FASERnu
@@ -101,7 +101,7 @@ runs:
   # MC24_Genie_powheg_pythia_charm_min
   200088:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200088/bck/s0014/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200088/bck/s0014/*.root"
     description: "2022/23 POWHEG+Pythia charm min"
     is_nominal: false
     geometry: FASERnu
@@ -110,7 +110,7 @@ runs:
   # MC24_Genie_powheg_pythia_charm_central
   200089:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200089/bck/s0014/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200089/bck/s0014/*.root"
     description: "2022/23 POWHEG+Pythia charm central"
     is_nominal: true
     geometry: FASERnu
@@ -119,7 +119,7 @@ runs:
   # MC24_Genie_powheg_pythia_charm_max
   200090:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200090/bck/s0014/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200090/bck/s0014/*.root"
     description: "2022/23 POWHEG+Pythia charm max"
     is_nominal: false
     geometry: FASERnu
@@ -130,7 +130,7 @@ runs:
   # MC24_Genie_epos_pi_FTF_BIC
   200104:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200104/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200104/bck/master_dev/*.root"
     description: "2022/23 EPOS pi, Geant4 FTF_BIC"
     is_nominal: false
     geometry: FASERnu
@@ -139,7 +139,7 @@ runs:
   # MC24_Genie_epos_k_FTF_BIC
   200105:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200105/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200105/bck/master_dev/*.root"
     description: "2022/23 EPOS K, Geant4 FTF_BIC"
     is_nominal: false
     geometry: FASERnu
@@ -148,7 +148,7 @@ runs:
   # MC24_Genie_charm_central_FTF_BIC
   200106:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200106/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200106/bck/master_dev/*.root"
     description: "2022/23 POWHEG+Pythia charm central, Geant4 FTF_BIC"
     is_nominal: false
     geometry: FASERnu
@@ -157,7 +157,7 @@ runs:
   # MC24_Genie_epos_pi_FTFP_INCLXX
   200107:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200107/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200107/bck/master_dev/*.root"
     description: "2022/23 EPOS pi, Geant4 FTFP_INCLXX"
     is_nominal: false
     geometry: FASERnu
@@ -166,7 +166,7 @@ runs:
   # MC24_Genie_epos_k_FTFP_INCLXX
   200108:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200108/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200108/bck/master_dev/*.root"
     description: "2022/23 EPOS K, Geant4 FTFP_INCLXX"
     is_nominal: false
     geometry: FASERnu
@@ -175,7 +175,7 @@ runs:
   # MC24_Genie_charm_central_FTFP_INCLXX
   200109:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200109/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200109/bck/master_dev/*.root"
     description: "2022/23 POWHEG+Pythia charm central, Geant4 FTFP_INCLXX"
     is_nominal: false
     geometry: FASERnu
@@ -184,7 +184,7 @@ runs:
   # MC24_Genie_epos_pi_FTFP_BERT_HP_JEFF33
   200110:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200110/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200110/bck/master_dev/*.root"
     description: "2022/23 EPOS pi, Geant4 FTFP_BERT_HP_JEFF33"
     is_nominal: false
     geometry: FASERnu
@@ -193,7 +193,7 @@ runs:
   # MC24_Genie_epos_k_FTFP_BERT_HP_JEFF33
   200111:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200111/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200111/bck/master_dev/*.root"
     description: "2022/23 EPOS K, Geant4 FTFP_BERT_HP_JEFF33"
     is_nominal: false
     geometry: FASERnu
@@ -202,7 +202,7 @@ runs:
   # MC24_Genie_charm_central_FTFP_BERT_HP_JEFF33
   200112:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200112/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200112/bck/master_dev/*.root"
     description: "2022/23 POWHEG+Pythia charm central, Geant4 FTFP_BERT_HP_JEFF33"
     is_nominal: false
     geometry: FASERnu
@@ -211,7 +211,7 @@ runs:
   # MC24_Genie_epos_pi_FTFP_BERT_HP_ENDFB8
   200113:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200113/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200113/bck/master_dev/*.root"
     description: "2022/23 EPOS pi, Geant4 FTFP_BERT_HP_ENDFB8"
     is_nominal: false
     geometry: FASERnu
@@ -220,7 +220,7 @@ runs:
   # MC24_Genie_epos_k_FTFP_BERT_HP_ENDFB8
   200114:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200114/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200114/bck/master_dev/*.root"
     description: "2022/23 EPOS K, Geant4 FTFP_BERT_HP_ENDFB8"
     is_nominal: false
     geometry: FASERnu
@@ -229,7 +229,7 @@ runs:
   # MC24_Genie_charm_central_FTFP_BERT_HP_ENDFB8
   200115:
     data_paths:
-      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200115/bck/master_dev/*"
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200115/bck/master_dev/*.root"
     description: "2022/23 POWHEG+Pythia charm central, Geant4 FTFP_BERT_HP_ENDFB8"
     is_nominal: false
     geometry: FASERnu
