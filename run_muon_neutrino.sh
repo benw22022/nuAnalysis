@@ -32,6 +32,6 @@ wait
 hadd -f 2024_noCaloNu.bck.root                     200093.bck.root 200094.bck.root 200100.bck.root &
 hadd -f 2024_CaloNu.bck.root                       200139.bck.root 200140.bck.root 200146.bck.root &
 hadd -f 2022_2023.bck.root                         200082.bck.root 200083.bck.root 200089.bck.root &
-hadd -f 2024_CaloNu.old.bck.root                       200139.old.bck.root 200140.old.bck.root 200146.old.bck.root &
+hadd -f 2024_CaloNu.old.bck.root                   200139.old.bck.root 200140.old.bck.root 200146.old.bck.root &
 wait
 

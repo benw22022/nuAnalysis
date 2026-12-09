@@ -354,5 +354,114 @@ runs:
     years: 2024
     geometry: CaloNu
 
+  # ── Geant4 physics list variations ────────────────────────────────────────
+  # MC24_Genie_24_CaloNu_epos_pi_FTF_BIC
+  2001721:
+    data_paths:
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200172/bck/s0015b/*.root"
+    description: "2024 CaloNu EPOS pi, Geant4 FTF_BIC"
+    is_nominal: false
+    lumi_sample: 10000   # fb^-1
+    years: 2024
+    geometry: CaloNu
+  # MC24_Genie_24_CaloNu_epos_k_FTF_BIC
+  2001731:
+    data_paths:
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200173/bck/s0015b/*.root"
+    description: "2024 CaloNu EPOS K, Geant4 FTF_BIC"
+    is_nominal: false
+    lumi_sample: 10000   # fb^-1
+    years: 2024
+    geometry: CaloNu
+  # MC24_Genie_24_CaloNu_charm_central_FTF_BIC
+  2001741:
+    data_paths:
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200174/bck/s0015b/*.root"
+    description: "2024 CaloNu POWHEG+Pythia charm central, Geant4 FTF_BIC"
+    is_nominal: false
+    lumi_sample: 10000   # fb^-1
+    years: 2024
+    geometry: CaloNu
+  # MC24_Genie_24_CaloNu_epos_pi_FTFP_INCLXX
+  2001751:
+    data_paths:
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200175/bck/s0015b/*.root"
+    description: "2024 CaloNu EPOS pi, Geant4 FTFP_INCLXX"
+    is_nominal: false
+    lumi_sample: 10000   # fb^-1
+    years: 2024
+    geometry: CaloNu
+  # MC24_Genie_24_CaloNu_epos_k_FTFP_INCLXX
+  2001761:
+    data_paths:
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200176/bck/s0015b/*.root"
+    description: "2024 CaloNu EPOS K, Geant4 FTFP_INCLXX"
+    is_nominal: false
+    lumi_sample: 10000   # fb^-1
+    years: 2024
+    geometry: CaloNu
+  # MC24_Genie_24_CaloNu_charm_central_FTFP_INCLXX
+  2001771:
+    data_paths:
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200177/bck/s0015b/*.root"
+    description: "2024 CaloNu POWHEG+Pythia charm central, Geant4 FTFP_INCLXX"
+    is_nominal: false
+    lumi_sample: 10000   # fb^-1
+    years: 2024
+    geometry: CaloNu
+  # MC24_Genie_24_CaloNu_epos_pi_FTFP_BERT_HP_JEFF33
+  2001781:
+    data_paths:
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200178/bck/s0015b/*.root"
+    description: "2024 CaloNu EPOS pi, Geant4 FTFP_BERT_HP_JEFF33"
+    is_nominal: false
+    lumi_sample: 10000   # fb^-1
+    years: 2024
+    geometry: CaloNu
+  # MC24_Genie_24_CaloNu_epos_k_FTFP_BERT_HP_JEFF33
+  2001791:
+    data_paths:
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200179/bck/s0015b/*.root"
+    description: "2024 CaloNu EPOS K, Geant4 FTFP_BERT_HP_JEFF33"
+    is_nominal: false
+    lumi_sample: 10000   # fb^-1
+    years: 2024
+    geometry: CaloNu
+  # MC24_Genie_24_CaloNu_charm_central_FTFP_BERT_HP_JEFF33
+  2001801:
+    data_paths:
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200180/bck/s0015b/*.root"
+    description: "2024 CaloNu POWHEG+Pythia charm central, Geant4 FTFP_BERT_HP_JEFF33"
+    is_nominal: false
+    lumi_sample: 10000   # fb^-1
+    years: 2024
+    geometry: CaloNu
+  # MC24_Genie_24_CaloNu_epos_pi_FTFP_BERT_HP_ENDFB8
+  2001811:
+    data_paths:
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200181/bck/s0015b/*.root"
+    description: "2024 CaloNu EPOS pi, Geant4 FTFP_BERT_HP_ENDFB8"
+    is_nominal: false
+    lumi_sample: 10000   # fb^-1
+    years: 2024
+    geometry: CaloNu
+  # MC24_Genie_24_CaloNu_epos_k_FTFP_BERT_HP_ENDFB8
+  2001821:
+    data_paths:
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200182/bck/s0015b/*.root"
+    description: "2024 CaloNu EPOS K, Geant4 FTFP_BERT_HP_ENDFB8"
+    is_nominal: false
+    lumi_sample: 10000   # fb^-1
+    years: 2024
+    geometry: CaloNu
+  # MC24_Genie_24_CaloNu_charm_central_FTFP_BERT_HP_ENDFB8
+  2001831:
+    data_paths:
+      - "root://eospublic.cern.ch//eos/experiment/fasernu-data0/faser/sim/mc24/genie/200183/bck/s0015b/*.root"
+    description: "2024 CaloNu POWHEG+Pythia charm central, Geant4 FTFP_BERT_HP_ENDFB8"
+    is_nominal: false
+    lumi_sample: 10000   # fb^-1
+    years: 2024
+    geometry: CaloNu
 
   
